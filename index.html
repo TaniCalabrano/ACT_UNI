@@ -1,0 +1,2246 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PAES Física — El Universo y el Sistema Solar</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,300;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});">
+</script>
+<style>
+:root {
+  --deep:#03050f; --cosmos:#080d1f; --nebula:#0e1635;
+  --gold:#f5c842; --orange:#ff7b2c; --blue:#4fc3f7;
+  --violet:#ce93d8; --green:#69f0ae; --red:#ef5350;
+  --white:#f0eee8; --muted:#8a8fa8;
+  --border:rgba(79,195,247,.18); --card:rgba(14,22,53,.88);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--deep);color:var(--white);font-family:'Source Serif 4',Georgia,serif;font-size:16px;line-height:1.75;overflow-x:hidden}
+#bg{position:fixed;inset:0;z-index:0;pointer-events:none}
+
+/* ── HEADER ── */
+header{position:relative;z-index:10;text-align:center;padding:70px 24px 36px;border-bottom:1px solid var(--border)}
+.badge{display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--blue);background:rgba(79,195,247,.1);border:1px solid rgba(79,195,247,.3);padding:5px 14px;border-radius:2px;margin-bottom:20px}
+header h1{font-family:'Playfair Display',serif;font-size:clamp(2rem,5.5vw,3.6rem);font-weight:700;line-height:1.1;background:linear-gradient(135deg,var(--gold) 0%,var(--orange) 45%,var(--violet) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:12px}
+header p{color:var(--muted);font-size:.95rem;max-width:560px;margin:0 auto;font-style:italic}
+
+/* ── NAV ── */
+nav{position:sticky;top:0;z-index:100;background:rgba(3,5,15,.94);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);display:flex;justify-content:center;gap:4px;padding:10px 16px;flex-wrap:wrap}
+nav button{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:1px;padding:7px 14px;border:1px solid transparent;background:transparent;color:var(--muted);cursor:pointer;border-radius:3px;transition:all .22s;text-transform:uppercase}
+nav button:hover{color:var(--blue);border-color:rgba(79,195,247,.3)}
+nav button.active{color:var(--deep);background:var(--blue);border-color:var(--blue)}
+
+/* ── SECTIONS ── */
+main{position:relative;z-index:5}
+.section{display:none;padding:52px 20px 80px;max-width:900px;margin:0 auto}
+.section.active{display:block;animation:fadeUp .4s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.sec-title{font-family:'Playfair Display',serif;font-size:clamp(1.6rem,3.5vw,2.2rem);font-style:italic;color:var(--gold);margin-bottom:6px}
+.sec-sub{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:36px}
+
+/* ── CARDS ── */
+.card{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:28px 30px;margin-bottom:24px;backdrop-filter:blur(8px);transition:border-color .3s,box-shadow .3s}
+.card:hover{border-color:rgba(79,195,247,.4);box-shadow:0 0 28px rgba(79,195,247,.06)}
+.card h3{font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--blue);margin-bottom:12px}
+.card p{color:var(--white);margin-bottom:10px}
+.card p:last-child{margin-bottom:0}
+
+/* ── MATH ── */
+.mbox{background:rgba(0,0,0,.42);border-left:3px solid var(--gold);border-radius:0 6px 6px 0;padding:18px 22px;margin:16px 0;overflow-x:auto}
+.mlabel{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:2px;color:var(--gold);text-transform:uppercase;margin-bottom:8px}
+.note{font-size:.82rem;color:var(--muted);margin-top:8px}
+
+/* ── HIGHLIGHT ── */
+.hl{background:rgba(245,200,66,.11);border:1px solid rgba(245,200,66,.24);border-radius:4px;padding:12px 16px;margin:14px 0;font-size:.9rem;color:#f5e8a0}
+
+/* ── CANVAS SIMS ── */
+.sim-wrap{position:relative;border-radius:10px;overflow:hidden;margin:20px 0;background:#000;border:1px solid var(--border)}
+.sim-wrap canvas{display:block;width:100%;cursor:crosshair}
+.sim-controls{display:flex;gap:8px;padding:10px 12px;background:rgba(0,0,0,.5);flex-wrap:wrap;align-items:center}
+.sim-btn{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:1px;padding:6px 14px;border:1px solid var(--border);background:transparent;color:var(--blue);cursor:pointer;border-radius:3px;transition:all .2s;text-transform:uppercase}
+.sim-btn:hover{background:rgba(79,195,247,.12);border-color:var(--blue)}
+.sim-btn.on{background:var(--blue);color:var(--deep)}
+.sim-label{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--muted);letter-spacing:1px}
+.sim-slider{accent-color:var(--blue);width:100px;cursor:pointer}
+.sim-title{position:absolute;top:10px;left:14px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);pointer-events:none;z-index:2}
+.sim-hint{position:absolute;bottom:10px;right:14px;font-family:'IBM Plex Mono',monospace;font-size:10px;color:rgba(255,255,255,.28);pointer-events:none;z-index:2}
+
+/* ── MODELS GRID ── */
+.mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-bottom:28px}
+.mcard{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:20px;position:relative;overflow:hidden}
+.mcard::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.mcard.geo::before{background:var(--orange)} .mcard.helio::before{background:var(--gold)} .mcard.kep::before{background:var(--violet)} .mcard.gal::before{background:var(--blue)}
+.mcard .era{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:2px;color:var(--muted);margin-bottom:4px}
+.mcard h4{font-family:'Playfair Display',serif;font-size:1rem;margin-bottom:10px}
+.mcard ul{list-style:none;padding:0}
+.mcard ul li{font-size:.83rem;color:#c0c4d4;padding:3px 0 3px 12px;border-bottom:1px solid rgba(255,255,255,.04);position:relative}
+.mcard ul li::before{content:'›';position:absolute;left:0;color:var(--blue)}
+
+/* ── TIMELINE ── */
+.tl{position:relative;padding-left:28px}
+.tl::before{content:'';position:absolute;left:6px;top:0;bottom:0;width:1px;background:linear-gradient(to bottom,var(--blue),var(--violet))}
+.tl-item{position:relative;margin-bottom:28px}
+.tl-item::before{content:'';position:absolute;left:-24px;top:7px;width:9px;height:9px;border-radius:50%;background:var(--blue);border:2px solid var(--deep);box-shadow:0 0 7px var(--blue)}
+.tl-yr{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--gold);margin-bottom:3px}
+.tl-item h4{font-family:'Playfair Display',serif;font-size:1rem;color:var(--white);margin-bottom:5px}
+.tl-item p{color:#b0b5cc;font-size:.87rem}
+
+/* ── THEORY TABS ── */
+.ttabs{display:flex;gap:7px;margin-bottom:12px;flex-wrap:wrap}
+.tbtn{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:1px;padding:6px 14px;border:1px solid var(--border);background:transparent;color:var(--muted);cursor:pointer;border-radius:4px;transition:all .2s;text-transform:uppercase}
+.tbtn:hover{color:var(--white);border-color:var(--violet)}
+.tbtn.active{color:var(--deep);background:var(--violet);border-color:var(--violet)}
+.tc{display:none} .tc.active{display:block;animation:fadeUp .3s ease}
+
+/* ── EVIDENCE ── */
+.evgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:18px}
+.evitem{background:rgba(206,147,216,.08);border:1px solid rgba(206,147,216,.2);border-radius:6px;padding:16px 18px}
+.evitem .icon{font-size:1.4rem;margin-bottom:6px}
+.evitem h5{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--violet);margin-bottom:5px}
+.evitem p{font-size:.85rem;color:#c0c4d4}
+
+/* ── QUIZ ── */
+.qcard{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:26px 28px;margin-bottom:22px}
+.qq{font-family:'Playfair Display',serif;font-size:1rem;color:var(--white);margin-bottom:16px;line-height:1.5}
+.qopts{display:flex;flex-direction:column;gap:9px}
+.qopt{display:flex;align-items:flex-start;gap:11px;padding:11px 14px;border:1px solid rgba(255,255,255,.1);border-radius:5px;cursor:pointer;transition:all .2s;font-size:.88rem;color:#c0c4d4;background:rgba(255,255,255,.02)}
+.qopt:hover{border-color:var(--blue);color:var(--white);background:rgba(79,195,247,.05)}
+.qopt.correct{border-color:var(--green);background:rgba(105,240,174,.08);color:#e8f5e9}
+.qopt.wrong{border-color:var(--red);background:rgba(239,83,80,.08);color:#ffcdd2}
+.qopt.disabled{pointer-events:none}
+.oletter{font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600;letter-spacing:1px;color:var(--blue);min-width:14px;margin-top:2px}
+.qfb{display:none;margin-top:12px;padding:11px 14px;border-radius:5px;font-size:.88rem;line-height:1.5}
+.qfb.correct{background:rgba(105,240,174,.1);border:1px solid rgba(105,240,174,.3);color:#c8f7dc}
+.qfb.wrong{background:rgba(239,83,80,.1);border:1px solid rgba(239,83,80,.3);color:#ffd0ce}
+.qfb.show{display:block}
+.qscore{text-align:center;font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--muted);padding:14px;letter-spacing:1px}
+#scoreVal{font-size:1.8rem;color:var(--gold);display:block;margin-bottom:3px;font-family:'Playfair Display',serif}
+
+/* ── SCIENTIST PROFILES ── */
+.sci-profile{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:26px 28px;margin-bottom:22px;backdrop-filter:blur(8px);transition:border-color .3s,box-shadow .3s;position:relative;overflow:hidden}
+.sci-profile::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.sci-profile.geo::before{background:linear-gradient(90deg,var(--orange),var(--red))}
+.sci-profile.helio::before{background:linear-gradient(90deg,var(--gold),var(--orange))}
+.sci-profile.gal::before{background:linear-gradient(90deg,var(--blue),var(--violet))}
+.sci-profile.kep::before{background:linear-gradient(90deg,var(--violet),var(--blue))}
+.sci-profile:hover{border-color:rgba(79,195,247,.4);box-shadow:0 0 28px rgba(79,195,247,.05)}
+.sci-header{display:flex;align-items:center;gap:16px;margin-bottom:16px;flex-wrap:wrap}
+.sci-avatar{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;flex-shrink:0}
+.sci-avatar.geo{background:rgba(255,123,44,.15);border:2px solid rgba(255,123,44,.4);color:var(--orange)}
+.sci-avatar.helio{background:rgba(245,200,66,.12);border:2px solid rgba(245,200,66,.35);color:var(--gold)}
+.sci-avatar.gal{background:rgba(79,195,247,.12);border:2px solid rgba(79,195,247,.35);color:var(--blue)}
+.sci-avatar.kep{background:rgba(206,147,216,.12);border:2px solid rgba(206,147,216,.35);color:var(--violet)}
+.sci-name{font-family:'Playfair Display',serif;font-size:1.15rem;color:var(--white);margin-bottom:3px}
+.sci-era{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase}
+.sci-tag{margin-left:auto;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;padding:4px 10px;border-radius:2px;border:1px solid rgba(79,195,247,.25);color:var(--blue);background:rgba(79,195,247,.07)}
+.sci-desc{color:#d4d8ea;font-size:.92rem;line-height:1.8;margin-bottom:14px}
+.sci-desc strong{color:var(--white)}
+.sci-desc em{color:var(--gold);font-style:normal}
+.sci-key{background:rgba(79,195,247,.07);border-left:3px solid var(--blue);border-radius:0 5px 5px 0;padding:10px 14px;font-size:.87rem;color:#b0d8f0;line-height:1.5}
+.sci-key-label{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--blue);display:block;margin-bottom:4px}
+
+/* ── THEORY INTROS ── */
+.theory-intro{border-radius:10px;padding:26px 28px;margin-bottom:20px;display:flex;gap:20px;align-items:flex-start}
+.theory-intro.bb-intro{background:rgba(245,200,66,.06);border:1px solid rgba(245,200,66,.2)}
+.theory-intro.inf-intro{background:rgba(79,195,247,.05);border:1px solid rgba(79,195,247,.18)}
+.theory-intro.bc-intro{background:rgba(239,83,80,.05);border:1px solid rgba(239,83,80,.18)}
+.theory-intro.otros-intro{background:rgba(206,147,216,.05);border:1px solid rgba(206,147,216,.18)}
+.theory-intro-icon{font-size:2rem;flex-shrink:0;margin-top:4px;line-height:1}
+.theory-intro-name{font-family:'Playfair Display',serif;font-size:1.2rem;font-style:italic;margin-bottom:10px}
+.bb-intro .theory-intro-name{color:var(--gold)}
+.inf-intro .theory-intro-name{color:var(--blue)}
+.bc-intro .theory-intro-name{color:#ef8080}
+.otros-intro .theory-intro-name{color:var(--violet)}
+.theory-intro p{color:#c8cce0;font-size:.91rem;line-height:1.8;margin:0}
+.theory-intro p strong{color:var(--white)}
+.theory-intro p em{color:var(--gold);font-style:italic}
+@media(max-width:560px){.theory-intro{flex-direction:column;gap:12px}.sci-header{flex-direction:column;align-items:flex-start}.sci-tag{margin-left:0}}
+
+/* ── NEWTON SECTION ── */
+.newton-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:24px}
+@media(max-width:620px){.newton-grid{grid-template-columns:1fr}}
+.newton-fact{background:rgba(255,123,44,.07);border:1px solid rgba(255,123,44,.2);border-radius:7px;padding:16px 18px}
+.newton-fact h5{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--orange);margin-bottom:6px}
+.newton-fact p{font-size:.87rem;color:#d0c8c0}
+
+/* ── DARK MATTER ── */
+.dm-banner{display:flex;gap:20px;align-items:flex-start;background:rgba(30,20,60,.7);border:1px solid rgba(150,100,255,.25);border-radius:10px;padding:26px 28px;margin-bottom:22px}
+.dm-icon{font-size:2.4rem;flex-shrink:0;margin-top:4px;filter:drop-shadow(0 0 8px rgba(150,100,255,.5))}
+.dm-title{font-family:'Playfair Display',serif;font-size:1.2rem;font-style:italic;color:#c8a8ff;margin-bottom:10px}
+.dm-banner p{color:#c8cce0;font-size:.91rem;line-height:1.8;margin-bottom:8px}
+.dm-banner p:last-child{margin-bottom:0}
+.dm-banner strong{color:var(--white)}
+.dm-banner em{color:#c8a8ff;font-style:italic}
+.dm-candidates{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:16px}
+.dm-cand{background:rgba(150,100,255,.07);border:1px solid rgba(150,100,255,.2);border-radius:6px;padding:16px 18px}
+.dm-cand-name{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#c8a8ff;margin-bottom:7px}
+.dm-cand p{font-size:.85rem;color:#c0c4d4;margin:0}
+@media(max-width:560px){.dm-banner{flex-direction:column;gap:12px}}
+
+/* ── UNITS SECTION ── */
+.unit-trio{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-bottom:24px}
+.unit-card{border-radius:10px;padding:24px;position:relative;overflow:hidden;transition:box-shadow .3s}
+.unit-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.unit-card.ua{background:rgba(245,200,66,.07);border:1px solid rgba(245,200,66,.22)}
+.unit-card.ua::before{background:linear-gradient(90deg,var(--gold),var(--orange))}
+.unit-card.al{background:rgba(79,195,247,.06);border:1px solid rgba(79,195,247,.2)}
+.unit-card.al::before{background:linear-gradient(90deg,var(--blue),var(--violet))}
+.unit-card.pc{background:rgba(206,147,216,.07);border:1px solid rgba(206,147,216,.2)}
+.unit-card.pc::before{background:linear-gradient(90deg,var(--violet),#ff7b9c)}
+.unit-symbol{font-family:'Playfair Display',serif;font-size:2.4rem;font-weight:700;line-height:1;margin-bottom:6px}
+.unit-card.ua .unit-symbol{color:var(--gold)}
+.unit-card.al .unit-symbol{color:var(--blue)}
+.unit-card.pc .unit-symbol{color:var(--violet)}
+.unit-name{font-family:'Playfair Display',serif;font-size:1.05rem;color:var(--white);margin-bottom:3px}
+.unit-def{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:1px;color:var(--muted);text-transform:uppercase;margin-bottom:2px}
+.unit-desc{font-size:.88rem;color:#c8cce0;line-height:1.7;margin-bottom:12px}
+.unit-uses{display:flex;flex-wrap:wrap;gap:6px}
+.unit-tag{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:1px;padding:3px 9px;border-radius:20px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:var(--muted)}
+.unit-table{width:100%;border-collapse:collapse;font-size:.87rem}
+.unit-table thead tr th{text-align:left;padding:9px 12px;color:var(--blue);border-bottom:1px solid var(--border);font-family:'IBM Plex Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:1px}
+.unit-table tbody tr{border-bottom:1px solid rgba(255,255,255,.05);transition:background .15s}
+.unit-table tbody tr:hover{background:rgba(79,195,247,.04)}
+.unit-table tbody td{padding:9px 12px;color:#c0c4d4}
+.unit-table .ut-name{color:var(--gold);font-family:'IBM Plex Mono',monospace;font-size:11px}
+.light-travel-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.lt-item{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:7px;padding:14px 16px;text-align:center}
+.lt-time{font-family:'Playfair Display',serif;font-size:1.05rem;color:var(--gold);margin-bottom:4px}
+.lt-obj{font-size:.92rem;color:var(--white);margin-bottom:3px}
+.lt-dist{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--muted)}
+.qref-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-top:4px}
+.qref-item{display:flex;align-items:baseline;gap:8px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:6px;padding:11px 14px}
+.qref-sym{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--blue);min-width:54px;font-weight:600}
+.qref-eq{font-size:.86rem;color:var(--white);flex:1}
+.qref-tip{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--muted);white-space:nowrap}
+
+/* ── RESPONSIVE ── */
+@media(max-width:600px){.section{padding:36px 14px 60px}.card{padding:20px 16px}nav button{font-size:10px;padding:6px 10px}}
+</style>
+</head>
+<body>
+
+<canvas id="bg"></canvas>
+
+<header>
+  <div class="badge">PAES Ciencias — Física</div>
+  <h1>El Universo y el Sistema Solar</h1>
+  <p>Modelos cosmológicos · Leyes de Kepler · Gravitación de Newton · Origen del Universo</p>
+</header>
+
+<nav>
+  <button class="active" onclick="showSec('modelos')">Modelos</button>
+  <button onclick="showSec('kepler')">Kepler</button>
+  <button onclick="showSec('newton')">Newton</button>
+  <button onclick="showSec('universo')">Universo</button>
+  <button onclick="showSec('evidencias')">Evidencias</button>
+  <button onclick="showSec('unidades')">Unidades</button>
+  <button onclick="showSec('quiz')">PAES Quiz</button>
+</nav>
+
+<main>
+
+<!-- ═══════════════ MODELOS ═══════════════ -->
+<section id="modelos" class="section active">
+  <div class="sec-title">Modelos del Sistema Solar</div>
+  <div class="sec-sub">De la Tierra al Sol — una revolución científica</div>
+
+  <!-- Scientist profiles -->
+  <div class="sci-profile geo">
+    <div class="sci-header">
+      <div class="sci-avatar geo">A</div>
+      <div>
+        <div class="sci-name">Aristóteles</div>
+        <div class="sci-era">Filósofo griego · ~384–322 a.C.</div>
+      </div>
+      <div class="sci-tag">GEOCÉNTRICO</div>
+    </div>
+    <p class="sci-desc">Aristóteles propuso que la <strong>Tierra está inmóvil en el centro del universo</strong>, y que todos los cuerpos celestes —Luna, Sol, planetas y estrellas— giran a su alrededor encajados en <strong>esferas cristalinas concéntricas</strong> que los transportan en círculos perfectos. Para él, el movimiento circular era la forma de movimiento más perfecta y natural en el mundo celeste, a diferencia del mundo terrestre donde los objetos caen en línea recta. Este modelo respondía tanto a intuiciones filosóficas como a observaciones cotidianas: si la Tierra se moviera, ¿no sentiríamos el viento constante? ¿No veríamos a las estrellas cambiar de posición? A falta de respuestas mejores, su visión dominó el pensamiento occidental durante casi 2.000 años.</p>
+    <div class="sci-key"><span class="sci-key-label">Idea central</span> La Tierra es el centro fijo del cosmos; los cielos son perfectos e inmutables.</div>
+  </div>
+
+  <div class="sci-profile geo">
+    <div class="sci-header">
+      <div class="sci-avatar geo">P</div>
+      <div>
+        <div class="sci-name">Claudio Ptolomeo</div>
+        <div class="sci-era">Astrónomo greco-romano · ~100–170 d.C.</div>
+      </div>
+      <div class="sci-tag">EPICICLOS</div>
+    </div>
+    <p class="sci-desc">Ptolomeo tomó el modelo geocéntrico de Aristóteles y lo convirtió en una <strong>máquina de predicción matemática precisa</strong>. El gran problema que debía resolver era el <em>movimiento retrógrado</em>: los planetas exteriores como Marte parecen retroceder en el cielo durante semanas. Para explicarlo sin mover la Tierra, Ptolomeo introdujo los <strong>epiciclos</strong> —pequeñas órbitas circulares sobre las órbitas principales— y los <strong>deferentes</strong> —círculos mayores desplazados del centro terrestre. Con suficientes epiciclos apilados, el sistema podía replicar casi cualquier trayectoria observada. Su obra <em>Almagesto</em> fue el manual astronómico estándar por más de 1.400 años, y sus predicciones eran suficientemente buenas para la navegación y el calendario de la época.</p>
+    <div class="sci-key"><span class="sci-key-label">Idea central</span> Con epiciclos y deferentes, el geocentrismo puede predecir matemáticamente los movimientos planetarios.</div>
+  </div>
+
+  <div class="sci-profile helio">
+    <div class="sci-header">
+      <div class="sci-avatar helio">C</div>
+      <div>
+        <div class="sci-name">Nicolás Copérnico</div>
+        <div class="sci-era">Astrónomo polaco · 1473–1543</div>
+      </div>
+      <div class="sci-tag">HELIOCÉNTRICO</div>
+    </div>
+    <p class="sci-desc">Copérnico propuso una idea que <em>escandalizó</em> al pensamiento medieval: <strong>el Sol, y no la Tierra, está en el centro del universo</strong>. La Tierra gira sobre su propio eje cada día —explicando el movimiento aparente del cielo— y orbita al Sol una vez al año. Con este modelo, el movimiento retrógrado de los planetas se volvía una consecuencia natural de que la Tierra los "adelanta" en sus órbitas, sin necesidad de epiciclos. Publicó sus ideas en <em>De revolutionibus orbium coelestium</em> (1543), el año de su muerte, en parte para evitar la persecución religiosa. Sin embargo, Copérnico mantuvo las órbitas circulares perfectas, lo que aún exigía pequeños ajustes para cuadrar con las observaciones precisas.</p>
+    <div class="sci-key"><span class="sci-key-label">Idea central</span> El Sol está en el centro; la Tierra y los planetas orbitan a su alrededor en círculos.</div>
+  </div>
+
+  <div class="sci-profile gal">
+    <div class="sci-header">
+      <div class="sci-avatar gal">G</div>
+      <div>
+        <div class="sci-name">Galileo Galilei</div>
+        <div class="sci-era">Físico y astrónomo italiano · 1564–1642</div>
+      </div>
+      <div class="sci-tag">EVIDENCIA OBSERVACIONAL</div>
+    </div>
+    <p class="sci-desc">Galileo fue el primero en usar el <strong>telescopio de forma sistemática para estudiar el cielo</strong>, y cada observación golpeaba al modelo aristotélico. Observó que <strong>Venus presenta un ciclo completo de fases</strong> —como la Luna— lo cual sólo es posible si Venus orbita al Sol y no a la Tierra. Descubrió <strong>cuatro lunas orbitando Júpiter</strong> (Io, Europa, Ganímedes y Calisto), probando que no todo en el cosmos gira alrededor de la Tierra. Detectó <strong>manchas solares</strong>, demostrando que el Sol rota y no es la esfera perfecta e inmutable que postulaba Aristóteles. Además, formuló el <strong>principio de inercia</strong>: un objeto en movimiento tiende a seguir moviéndose, lo que respondía a la objeción de "¿por qué no sentimos que la Tierra se mueve?"</p>
+    <div class="sci-key"><span class="sci-key-label">Idea central</span> Las observaciones telescópicas demuestran que la Tierra no es el centro y que los cielos no son perfectos.</div>
+  </div>
+
+  <div class="sci-profile kep">
+    <div class="sci-header">
+      <div class="sci-avatar kep">K</div>
+      <div>
+        <div class="sci-name">Johannes Kepler</div>
+        <div class="sci-era">Matemático y astrónomo alemán · 1571–1630</div>
+      </div>
+      <div class="sci-tag">LEYES MATEMÁTICAS</div>
+    </div>
+    <p class="sci-desc">Kepler resolvió el último gran problema del heliocentrismo: las órbitas circulares de Copérnico aún no cuadraban perfectamente con los datos observacionales precisísimos de Tycho Brahe. Después de años de cálculos, Kepler descubrió que <strong>las órbitas de los planetas son elipses</strong>, con el Sol en uno de los focos —no en el centro. De este hallazgo derivó sus tres leyes: que el planeta barre áreas iguales en tiempos iguales (va más rápido cerca del Sol), y que el cuadrado del período es proporcional al cubo del semieje mayor. Estas tres leyes <strong>eliminaron la necesidad de los epiciclos</strong> de una vez por todas y describieron el sistema solar con una elegancia matemática nunca antes vista. Medio siglo después, Newton demostraría que estas leyes son consecuencia directa de la ley de gravitación universal.</p>
+    <div class="sci-key"><span class="sci-key-label">Idea central</span> Las órbitas planetarias son elipses gobernadas por tres leyes matemáticas precisas.</div>
+  </div>
+
+  <!-- SIM 1: Sistema Solar animado -->
+  <div class="card">
+    <h3>🪐 Simulación: Sistema Solar (heliocéntrico)</h3>
+    <p>Visualización de las órbitas planetarias. Las velocidades son proporcionales a la Tercera Ley de Kepler ($T^2 \propto a^3$): planetas interiores orbitan más rápido.</p>
+    <div class="sim-wrap">
+      <div class="sim-title">SISTEMA SOLAR — VISTA HELIOCÉNTRICA</div>
+      <div class="sim-hint">hover = nombre</div>
+      <canvas id="solarCanvas" height="420"></canvas>
+      <div class="sim-controls">
+        <button class="sim-btn on" id="solarPlayBtn" onclick="toggleSolar()">⏸ PAUSA</button>
+        <span class="sim-label">Velocidad:</span>
+        <input class="sim-slider" type="range" id="solarSpeed" min="0.2" max="4" step="0.1" value="1">
+        <span class="sim-label" id="solarSpeedVal">1×</span>
+        <button class="sim-btn" onclick="toggleOrbits()">ÓRBITAS</button>
+        <button class="sim-btn" onclick="toggleLabels()">NOMBRES</button>
+      </div>
+    </div>
+    <div class="hl">🔑 <strong>Movimiento retrógrado:</strong> cuando la Tierra adelanta a un planeta exterior, éste parece retroceder en el cielo. El heliocentrismo lo explica naturalmente sin epiciclos.</div>
+  </div>
+
+  <!-- SIM 2: Geocéntrico vs Heliocéntrico -->
+  <div class="card">
+    <h3>🔄 Geocéntrico vs Heliocéntrico — comparación visual</h3>
+    <p>Observa cómo el modelo de Ptolomeo requería epiciclos para replicar los mismos movimientos que el modelo de Copérnico explica directamente.</p>
+    <div class="sim-wrap">
+      <div class="sim-title">PTOLOMEO vs COPÉRNICO</div>
+      <canvas id="compCanvas" height="340"></canvas>
+      <div class="sim-controls">
+        <button class="sim-btn on" id="compPlayBtn" onclick="toggleComp()">⏸ PAUSA</button>
+        <span class="sim-label">Planeta:</span>
+        <select id="compPlanet" style="font-family:'IBM Plex Mono',monospace;font-size:11px;background:#0a0f22;color:var(--blue);border:1px solid var(--border);padding:5px 8px;border-radius:3px;cursor:pointer" onchange="resetComp()">
+          <option value="0.5">Mercurio</option>
+          <option value="0.72">Venus</option>
+          <option value="1.52" selected>Marte</option>
+          <option value="5.2">Júpiter</option>
+        </select>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ KEPLER ═══════════════ -->
+<section id="kepler" class="section">
+  <div class="sec-title">Las Tres Leyes de Kepler</div>
+  <div class="sec-sub">El orden matemático del sistema solar</div>
+
+  <div class="card">
+    <h3>1ª Ley — Ley de las Órbitas (Elipses)</h3>
+    <p>Cada planeta describe una <strong>elipse</strong> alrededor del Sol, con el Sol en uno de los focos.</p>
+    <div class="mbox">
+      <div class="mlabel">Ecuación polar de la elipse</div>
+      $$r(\theta) = \frac{a(1-e^2)}{1 + e\cos\theta}$$
+      <p class="note">$a$ = semieje mayor &nbsp;·&nbsp; $e$ = excentricidad &nbsp;·&nbsp; $\theta$ = ángulo desde el perihelio</p>
+    </div>
+    <!-- SIM 3: Elipse interactiva -->
+    <div class="sim-wrap">
+      <div class="sim-title">1ª LEY — ÓRBITA ELÍPTICA</div>
+      <div class="sim-hint">arrastra slider</div>
+      <canvas id="ellipseCanvas" height="300"></canvas>
+      <div class="sim-controls">
+        <span class="sim-label">Excentricidad $e$:</span>
+        <input class="sim-slider" type="range" id="eccSlider" min="0.01" max="0.95" step="0.01" value="0.5" style="width:140px" oninput="drawEllipse()">
+        <span class="sim-label" id="eccVal">e = 0.50</span>
+        <button class="sim-btn" onclick="animateOrbit()">ANIMAR</button>
+      </div>
+    </div>
+    <div class="hl">🔑 <strong>Perihelio:</strong> punto más cercano al Sol. <strong>Afelio:</strong> punto más lejano. Para la Tierra $e \approx 0.017$ (casi circular). Para el cometa Halley $e \approx 0.967$ (muy alargada).</div>
+  </div>
+
+  <div class="card">
+    <h3>2ª Ley — Ley de las Áreas</h3>
+    <p>La línea que une el planeta con el Sol barre <strong>áreas iguales en tiempos iguales</strong>. El planeta se mueve más <em>rápido</em> en el perihelio y más <em>lento</em> en el afelio.</p>
+    <div class="mbox">
+      <div class="mlabel">Velocidad areolar (constante)</div>
+      $$\frac{dA}{dt} = \frac{L}{2m} = \text{cte}$$
+      <p class="note">$L$ = momento angular &nbsp;·&nbsp; $m$ = masa del planeta. Consecuencia de la conservación del momento angular.</p>
+    </div>
+    <!-- SIM 4: Segunda ley areas -->
+    <div class="sim-wrap">
+      <div class="sim-title">2ª LEY — ÁREAS IGUALES</div>
+      <canvas id="areasCanvas" height="300"></canvas>
+      <div class="sim-controls">
+        <button class="sim-btn on" id="areasPlayBtn" onclick="toggleAreas()">⏸ PAUSA</button>
+        <button class="sim-btn" id="showAreasBtn" onclick="toggleShowAreas()">MOSTRAR ÁREAS</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>3ª Ley — Ley de los Períodos ⭐</h3>
+    <p>El cuadrado del período $T$ es proporcional al cubo del semieje mayor $a$:</p>
+    <div class="mbox">
+      <div class="mlabel">Tercera Ley de Kepler</div>
+      $$\frac{T^2}{a^3} = \frac{4\pi^2}{GM} = \text{cte}$$
+    </div>
+    <div class="mbox">
+      <div class="mlabel">Forma comparativa (útil en PAES)</div>
+      $$\frac{T_1^2}{T_2^2} = \frac{a_1^3}{a_2^3}$$
+    </div>
+    <!-- SIM 5: Gráfico T² vs a³ -->
+    <div class="sim-wrap">
+      <div class="sim-title">GRÁFICO T² vs a³ — PLANETAS DEL SISTEMA SOLAR</div>
+      <canvas id="keplerChart" height="300"></canvas>
+      <div class="sim-controls">
+        <span class="sim-label">Hover sobre un punto para ver datos</span>
+      </div>
+    </div>
+    <div class="hl">
+      📐 <strong>Ejemplo:</strong> Marte tiene $a = 1.52$ UA. ¿Cuál es su período?
+      $$T_M = T_\oplus \left(\frac{a_M}{a_\oplus}\right)^{3/2} = 1 \cdot (1.52)^{3/2} \approx 1.87$$
+      <p class="note" style="margin-top:6px">$T_M \approx 1.87$ años terrestres</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ NEWTON ═══════════════ -->
+<section id="newton" class="section">
+  <div class="sec-title">Ley de Gravitación Universal</div>
+  <div class="sec-sub">Isaac Newton, 1687 — Principia Mathematica</div>
+
+  <div class="card">
+    <h3>La Gran Ley</h3>
+    <p>Newton unificó la caída de los cuerpos en la Tierra con el movimiento de los planetas en una sola ley:</p>
+    <div class="mbox" style="border-left-color:var(--orange)">
+      <div class="mlabel" style="color:var(--orange)">Ley de Gravitación Universal de Newton</div>
+      $$\vec{F} = -G \frac{m_1 m_2}{r^2}\hat{r}$$
+      <p class="note">$G = 6.674 \times 10^{-11}$ N·m²/kg² (constante de gravitación universal)<br>
+      $m_1, m_2$ = masas de los cuerpos &nbsp;·&nbsp; $r$ = distancia entre centros de masa<br>
+      El signo negativo indica que la fuerza es <em>atractiva</em> (apunta hacia el otro cuerpo)</p>
+    </div>
+    <div class="mbox">
+      <div class="mlabel">Módulo (magnitud) de la fuerza</div>
+      $$F = G \frac{m_1 m_2}{r^2}$$
+    </div>
+  </div>
+
+  <div class="newton-grid">
+    <div class="newton-fact"><h5>Ley inversa del cuadrado</h5><p>Si la distancia se <strong>duplica</strong>, la fuerza se reduce a <strong>un cuarto</strong>. Si la distancia se triplica, la fuerza es <strong>1/9</strong>. $F \propto 1/r^2$</p></div>
+    <div class="newton-fact"><h5>Proporcional a las masas</h5><p>Si cualquiera de las masas se duplica, la fuerza también se <strong>duplica</strong>. $F \propto m_1 \cdot m_2$</p></div>
+    <div class="newton-fact"><h5>Acción a distancia</h5><p>La gravedad actúa a través del espacio vacío sin contacto físico. Newton la llamó "acción a distancia" — algo que lo incomodaba filosóficamente.</p></div>
+    <div class="newton-fact"><h5>Conexión con Kepler</h5><p>Newton demostró que si $F \propto 1/r^2$, se deducen las tres leyes de Kepler. La gravitación <em>explica</em> por qué las leyes son como son.</p></div>
+  </div>
+
+  <!-- SIM 6: F vs r interactivo -->
+  <div class="card">
+    <h3>Visualizando $F \propto 1/r^2$</h3>
+    <p>Observa cómo la fuerza gravitacional varía con la distancia y con las masas. Mueve los sliders para explorar.</p>
+    <div class="sim-wrap">
+      <div class="sim-title">FUERZA GRAVITACIONAL vs DISTANCIA</div>
+      <canvas id="gravChart" height="300"></canvas>
+      <div class="sim-controls">
+        <span class="sim-label">Masa 1:</span>
+        <input class="sim-slider" type="range" id="m1Slider" min="1" max="10" step="0.5" value="5" oninput="updateGravChart()">
+        <span class="sim-label" id="m1Val">5 m</span>
+        <span class="sim-label">Masa 2:</span>
+        <input class="sim-slider" type="range" id="m2Slider" min="1" max="10" step="0.5" value="5" oninput="updateGravChart()">
+        <span class="sim-label" id="m2Val">5 m</span>
+      </div>
+    </div>
+    <div class="hl">🔑 La curva $F = G m_1 m_2 / r^2$ es una <strong>hipérbola</strong>. Doblar la distancia cuadruplica la separación pero la fuerza cae al 25%. Esto explica por qué planetas lejanos se mueven tan lento.</div>
+  </div>
+
+  <!-- SIM 7: Dos cuerpos orbitando -->
+  <div class="card">
+    <h3>🌟 Simulación: Órbita por Gravedad</h3>
+    <p>Dos cuerpos celestes interactuando por la ley de gravitación. La trayectoria resulta en una <strong>elipse</strong>, confirmando la 1ª ley de Kepler.</p>
+    <div class="sim-wrap">
+      <div class="sim-title">GRAVITACIÓN — 2 CUERPOS</div>
+      <div class="sim-hint">click = nuevo satélite</div>
+      <canvas id="orbitCanvas" height="380"></canvas>
+      <div class="sim-controls">
+        <button class="sim-btn on" id="orbitPlayBtn" onclick="toggleOrbit()">⏸ PAUSA</button>
+        <button class="sim-btn" onclick="resetOrbit()">RESET</button>
+        <span class="sim-label">Masa central:</span>
+        <input class="sim-slider" type="range" id="centralMass" min="1" max="10" step="0.5" value="5" style="width:90px" oninput="updateCentralMass()">
+        <span class="sim-label" id="centralMassVal">5×</span>
+        <button class="sim-btn" onclick="addRandomSatellite()">+ SATÉLITE</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SIM 8: Campo gravitacional -->
+  <div class="card">
+    <h3>🌐 Campo Gravitacional</h3>
+    <p>El campo gravitacional $\vec{g}$ describe la aceleración que experimentaría una masa de prueba en cada punto del espacio. Las líneas de campo apuntan hacia la masa fuente.</p>
+    <div class="mbox">
+      <div class="mlabel">Campo gravitacional</div>
+      $$\vec{g} = -\frac{GM}{r^2}\hat{r}, \qquad |\vec{g}| = \frac{GM}{r^2}$$
+      <p class="note">En la superficie de la Tierra: $g = \frac{GM_\oplus}{R_\oplus^2} \approx 9.8$ m/s²</p>
+    </div>
+    <div class="sim-wrap">
+      <div class="sim-title">CAMPO GRAVITACIONAL — LÍNEAS DE FUERZA</div>
+      <div class="sim-hint">arrastra la estrella</div>
+      <canvas id="fieldCanvas" height="340"></canvas>
+      <div class="sim-controls">
+        <button class="sim-btn" onclick="toggleFieldMode()">MODO: <span id="fieldModeLabel">LÍNEAS</span></button>
+        <span class="sim-label">Intensidad:</span>
+        <input class="sim-slider" type="range" id="fieldMass" min="1" max="10" step="0.5" value="5" oninput="drawField()">
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Relación entre Newton y Kepler</h3>
+    <p>Newton usó la 3ª ley de Kepler para encontrar la forma de la ley gravitacional. Para una órbita circular de radio $r$:</p>
+    <div class="mbox">
+      <div class="mlabel">Deducción de la ley inversa del cuadrado</div>
+      $$F = m\frac{v^2}{r} = m\frac{4\pi^2 r}{T^2}$$
+      $$\text{Como } T^2 = \frac{4\pi^2}{GM}r^3 \Rightarrow \frac{1}{T^2} = \frac{GM}{4\pi^2 r^3}$$
+      $$\therefore \quad F = m \cdot 4\pi^2 r \cdot \frac{GM}{4\pi^2 r^3} = \frac{GMm}{r^2}$$
+    </div>
+    <p>Así, la 3ª ley de Kepler implica directamente que la fuerza de gravedad es proporcional a $1/r^2$.</p>
+  </div>
+</section>
+
+<!-- ═══════════════ UNIVERSO ═══════════════ -->
+<section id="universo" class="section">
+  <div class="sec-title">Origen y Evolución del Universo</div>
+  <div class="sec-sub">Del Big Bang al futuro cosmológico</div>
+
+  <!-- Theory intros -->
+  <div class="theory-intro bb-intro">
+    <div class="theory-intro-icon">💥</div>
+    <div>
+      <div class="theory-intro-name">El Big Bang</div>
+      <p>El Big Bang se conoce como la teoría cosmológica estándar que describe el <strong>origen y evolución del universo</strong>. Según esta teoría, hace aproximadamente $13{,}8 \times 10^9$ años todo el espacio, la energía, la materia y el tiempo surgieron de un estado inicial de densidad y temperatura infinitas —una <em>singularidad</em>— y desde entonces el universo no ha dejado de expandirse y enfriarse. El término "Big Bang" puede dar la impresión de una explosión en el espacio vacío, pero en realidad describe la <strong>expansión del propio espacio</strong>: no hay un punto central desde el que partió todo, sino que cada punto del universo se aleja de todos los demás simultáneamente, como los puntos de una tela que se estira. Esta teoría fue construida por varios científicos, entre ellos Georges Lemaître (quien propuso el "átomo primordial" en 1927), y fue confirmada por la observación del corrimiento al rojo de las galaxias por Edwin Hubble en 1929 y, definitivamente, por el descubrimiento de la Radiación de Fondo de Microondas en 1965.</p>
+    </div>
+  </div>
+
+  <div class="theory-intro inf-intro">
+    <div class="theory-intro-icon">⚡</div>
+    <div>
+      <div class="theory-intro-name">La Inflación Cósmica</div>
+      <p>La inflación cósmica se conoce como un período de <strong>expansión exponencial brevísima e inmensamente rápida</strong> que habría ocurrido en los primeros instantes del universo, entre $t \approx 10^{-36}$ y $t \approx 10^{-32}$ segundos después del Big Bang. Propuesta por Alan Guth en 1980, la teoría sostiene que el universo se duplicó en tamaño decenas de veces en un tiempo incomprensiblemente corto, estirándose desde una escala subatómica hasta una región mayor que una pelota de baloncesto. La inflación fue propuesta principalmente para resolver tres problemas que el Big Bang estándar no podía explicar: por qué el universo luce igual en todas las direcciones (el <em>problema del horizonte</em>), por qué la geometría del universo es tan plana (el <em>problema de la planitud</em>), y por qué no se detectan monopolos magnéticos que la física de altas energías predice. Aunque no hay evidencia directa de la inflación, las fluctuaciones en la CMB son consistentes con sus predicciones.</p>
+    </div>
+  </div>
+
+  <div class="theory-intro bc-intro">
+    <div class="theory-intro-icon">🔴</div>
+    <div>
+      <div class="theory-intro-name">El Big Crunch</div>
+      <p>El Big Crunch se conoce como uno de los posibles <strong>finales del universo</strong>: un colapso gravitacional total en el que el universo deja de expandirse, invierte su movimiento y se contrae sobre sí mismo hasta converger en una singularidad final. Ocurriría si la densidad total del universo ($\Omega$) supera un valor crítico, de modo que la gravedad termine venciendo a la expansión. En un universo "cerrado" de este tipo, las galaxias se irían acercando progresivamente, las temperaturas subirían, las estrellas chocarían y toda la materia terminaría aplastada en un punto de densidad infinita, en cierta forma el espejo temporal del Big Bang. Sin embargo, las observaciones actuales con supernovas de tipo Ia y la CMB sugieren que el universo se está expandiendo de forma <em>acelerada</em> —impulsado por la misteriosa energía oscura— haciendo que el Big Crunch sea considerado hoy en día altamente improbable.</p>
+    </div>
+  </div>
+
+  <div class="theory-intro otros-intro">
+    <div class="theory-intro-icon">🌌</div>
+    <div>
+      <div class="theory-intro-name">Otras teorías del origen del universo</div>
+      <p>Además del Big Bang, a lo largo del siglo XX y XXI se han propuesto otras teorías cosmológicas para intentar explicar el origen o el destino del universo. La <strong>teoría del Estado Estacionario</strong> (Fred Hoyle, 1948) propone que el universo no tuvo un inicio: la materia se crea continuamente para llenar el espacio a medida que se expande, manteniendo siempre el mismo aspecto. Esta teoría fue descartada tras el descubrimiento de la CMB en 1965 —una radiación que el Estado Estacionario no podía explicar. El <strong>Big Bounce</strong> propone que el universo actual surgió del colapso de un universo anterior, en un ciclo eterno de expansión y contracción. El <strong>Big Rip</strong> es otro escenario final en que la energía oscura crece con el tiempo hasta desgarrar galaxias, estrellas, planetas y finalmente los propios átomos. Finalmente, la teoría del <strong>Multiverso</strong> sugiere que nuestro universo es solo una de infinitas "burbujas" cósmicas, cada una con distintas constantes físicas —aunque hasta ahora es una idea especulativa, no falsificable experimentalmente.</p>
+    </div>
+  </div>
+
+  <div class="ttabs" style="margin-top:36px">
+    <button class="tbtn active" onclick="showT('bb')">Big Bang — detalle</button>
+    <button class="tbtn" onclick="showT('inf')">Inflación</button>
+    <button class="tbtn" onclick="showT('bc')">Big Crunch</button>
+    <button class="tbtn" onclick="showT('otros')">Otras teorías</button>
+  </div>
+
+  <div id="tt-bb" class="tc active">
+    <div class="card">
+      <h3>Línea de tiempo del Big Bang</h3>
+      <p>Desde la singularidad hasta hoy, cada etapa corresponde a un cambio radical en las condiciones físicas del universo:</p>
+      <div class="tl">
+        <div class="tl-item"><div class="tl-yr">$t = 0$</div><h4>Singularidad</h4><p>Densidad y temperatura infinitas. Las leyes físicas conocidas no aplican. Es el límite del conocimiento actual.</p></div>
+        <div class="tl-item"><div class="tl-yr">$t \approx 10^{-43}$ s — Era de Planck</div><h4>Se separa la gravedad</h4><p>Temperatura: $T \sim 10^{32}$ K. Todas las fuerzas estaban unificadas; la gravedad se separa primero.</p></div>
+        <div class="tl-item"><div class="tl-yr">$t \approx 10^{-36}$ s — Inflación</div><h4>Expansión exponencial</h4><p>El universo se expande en un factor de al menos $10^{26}$ en una fracción de segundo.</p></div>
+        <div class="tl-item"><div class="tl-yr">$t \approx 10^{-6}$ s</div><h4>Formación de hadrones</h4><p>Los quarks confinados forman protones y neutrones. Hay ligera asimetría materia-antimateria que explica por qué existe algo.</p></div>
+        <div class="tl-item"><div class="tl-yr">$t \approx 3$ min</div><h4>Nucleosíntesis primordial</h4><p>Se forman núcleos de hidrógeno, helio-4 y trazas de litio y deuterio. Composición resultante: ~75% H, ~25% He.</p></div>
+        <div class="tl-item"><div class="tl-yr">$t \approx 380.000$ años</div><h4>Recombinación — CMB</h4><p>El universo se enfría lo suficiente para que los electrones se unan a los núcleos. El universo se vuelve transparente y emite la Radiación de Fondo de Microondas.</p></div>
+        <div class="tl-item"><div class="tl-yr">$t \approx 200$ millones de años</div><h4>Primeras estrellas y galaxias</h4><p>Las pequeñas fluctuaciones de densidad crecen por gravedad, formando las primeras estrellas (Población III) y luego las primeras galaxias.</p></div>
+        <div class="tl-item"><div class="tl-yr">$t \approx 13.8 \times 10^9$ años</div><h4>Hoy</h4><p>Universo con ~2 billones de galaxias, estrellas, planetas y vida. La expansión acelerada continúa impulsada por la energía oscura ($\sim 68\%$ del contenido energético total).</p></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Ley de Hubble-Lemaître</h3>
+      <p>En 1929, Edwin Hubble observó que las galaxias se alejan de nosotros a velocidades proporcionales a su distancia, confirmando la expansión del universo:</p>
+      <div class="mbox"><div class="mlabel">Expansión del universo</div>$$v = H_0 \cdot d$$<p class="note">$v$ = velocidad de recesión &nbsp;·&nbsp; $d$ = distancia (Mpc) &nbsp;·&nbsp; $H_0 \approx 70$ km/s/Mpc</p></div>
+      <div class="mbox"><div class="mlabel">Corrimiento al rojo (redshift)</div>$$z = \frac{\lambda_{obs} - \lambda_{em}}{\lambda_{em}} \approx \frac{v}{c}$$</div>
+    </div>
+    <!-- SIM 9: Expansión del universo -->
+    <div class="card">
+      <h3>🌌 Simulación: Expansión del Universo</h3>
+      <p>Visualización de cómo las galaxias se alejan unas de otras. Ninguna está en el "centro" — el espacio mismo se expande.</p>
+      <div class="sim-wrap">
+        <div class="sim-title">EXPANSIÓN DEL UNIVERSO — GALAXIAS</div>
+        <canvas id="expansionCanvas" height="360"></canvas>
+        <div class="sim-controls">
+          <button class="sim-btn on" id="expPlayBtn" onclick="toggleExpansion()">⏸ PAUSA</button>
+          <button class="sim-btn" onclick="resetExpansion()">RESET</button>
+          <span class="sim-label">Velocidad Hubble:</span>
+          <input class="sim-slider" type="range" id="hubbleSlider" min="0.1" max="3" step="0.1" value="1" oninput="updateHubble()">
+          <span class="sim-label" id="hubbleVal">H = 1×</span>
+        </div>
+      </div>
+      <div class="hl">🔑 Observa cómo galaxias más lejanas (flechas más largas) se alejan más rápido: $v = H_0 d$. No hay galaxia "central" — el universo se expande uniformemente.</div>
+    </div>
+  </div>
+
+  <div id="tt-inf" class="tc">
+    <div class="card">
+      <h3>Inflación Cósmica — detalles</h3>
+      <p>Entre $t \approx 10^{-36}$ s y $t \approx 10^{-32}$ s el universo tuvo una expansión exponencial brevísima, duplicándose $\sim 90$ veces. Resuelve tres problemas fundamentales del Big Bang estándar.</p>
+      <div class="mbox"><div class="mlabel">Expansión exponencial</div>$$a(t) \propto e^{Ht}$$<p class="note">$a(t)$ = factor de escala &nbsp;·&nbsp; $H$ = tasa de Hubble durante inflación</p></div>
+      <div class="hl">🔑 La inflación explica: (1) la uniformidad de la CMB en todas las direcciones (<em>problema del horizonte</em>), (2) la geometría plana del universo (<em>problema de la planitud</em>), (3) la ausencia de monopolos magnéticos predichos por teorías de gran unificación.</div>
+    </div>
+  </div>
+
+  <div id="tt-bc" class="tc">
+    <div class="card">
+      <h3>Destinos posibles del universo</h3>
+      <p>El destino final del universo depende de su densidad total respecto a un valor crítico, y de la naturaleza de la energía oscura:</p>
+      <div class="mbox"><div class="mlabel">Parámetro de densidad</div>$$\Omega = \frac{\rho}{\rho_c}, \quad \rho_c = \frac{3H_0^2}{8\pi G} \approx 9.47\times 10^{-27}\text{ kg/m}^3$$</div>
+      <table style="width:100%;border-collapse:collapse;font-size:.87rem;margin-top:14px">
+        <thead><tr>
+          <th style="text-align:left;padding:8px 10px;color:var(--violet);border-bottom:1px solid var(--border);font-family:'IBM Plex Mono',monospace;font-size:10px;text-transform:uppercase">Escenario</th>
+          <th style="text-align:left;padding:8px 10px;color:var(--violet);border-bottom:1px solid var(--border);font-family:'IBM Plex Mono',monospace;font-size:10px;text-transform:uppercase">Condición</th>
+          <th style="text-align:left;padding:8px 10px;color:var(--violet);border-bottom:1px solid var(--border);font-family:'IBM Plex Mono',monospace;font-size:10px;text-transform:uppercase">Final</th>
+        </tr></thead>
+        <tbody>
+          <tr style="border-bottom:1px solid rgba(255,255,255,.05)"><td style="padding:8px 10px;color:#ef5350">Big Crunch</td><td style="padding:8px 10px;color:#c0c4d4">$\Omega > 1$</td><td style="padding:8px 10px;color:#c0c4d4">Colapso gravitacional total</td></tr>
+          <tr style="border-bottom:1px solid rgba(255,255,255,.05)"><td style="padding:8px 10px;color:#69f0ae">Big Freeze</td><td style="padding:8px 10px;color:#c0c4d4">$\Omega < 1$</td><td style="padding:8px 10px;color:#c0c4d4">Expansión infinita, enfriamiento</td></tr>
+          <tr style="border-bottom:1px solid rgba(255,255,255,.05)"><td style="padding:8px 10px;color:var(--gold)">Plano (actual)</td><td style="padding:8px 10px;color:#c0c4d4">$\Omega = 1$</td><td style="padding:8px 10px;color:#c0c4d4">Expansión acelerada por $\Lambda$</td></tr>
+          <tr><td style="padding:8px 10px;color:var(--orange)">Big Rip</td><td style="padding:8px 10px;color:#c0c4d4">Energía oscura $\uparrow\uparrow$</td><td style="padding:8px 10px;color:#c0c4d4">Todo el tejido del espacio se desgarra</td></tr>
+        </tbody>
+      </table>
+      <div class="hl" style="margin-top:14px">🔭 Observaciones actuales (supernovas Ia + CMB) indican $\Omega \approx 1$ y expansión <em>acelerada</em>. El Big Crunch hoy es considerado altamente improbable.</div>
+    </div>
+  </div>
+
+  <div id="tt-otros" class="tc">
+    <div class="card"><h3>Otras teorías — resumen comparativo</h3>
+      <div class="evgrid">
+        <div class="evitem"><div class="icon">🔄</div><h5>Estado estacionario</h5><p>Hoyle (1948): el universo no tuvo inicio, la materia se crea continuamente para mantener densidad constante. <em>Refutada por el descubrimiento de la CMB en 1965.</em></p></div>
+        <div class="evitem"><div class="icon">🔁</div><h5>Big Bounce</h5><p>El universo colapsa y "rebota" repetidamente en ciclos eternos. Evita la singularidad inicial. Basado en cosmología cuántica de lazos.</p></div>
+        <div class="evitem"><div class="icon">🔥</div><h5>Big Rip</h5><p>Si la energía oscura crece con el tiempo, la expansión acelerada terminaría desgarrando galaxias, estrellas, planetas y finalmente los propios átomos.</p></div>
+        <div class="evitem"><div class="icon">🌐</div><h5>Multiverso</h5><p>Nuestro universo sería una "burbuja" entre infinitas. Cada una con distintas constantes físicas. Especulativo: aún no falsificable experimentalmente.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ EVIDENCIAS ═══════════════ -->
+<section id="evidencias" class="section">
+  <div class="sec-title">Evidencias del Big Bang</div>
+  <div class="sec-sub">Las observaciones que sustentan el modelo estándar</div>
+
+  <div class="card">
+    <h3>1. Corrimiento al Rojo (Redshift)</h3>
+    <p>Las líneas espectrales de galaxias distantes están desplazadas hacia longitudes de onda mayores → las galaxias se alejan → el universo se expande.</p>
+    <div class="mbox"><div class="mlabel">Redshift</div>$$z = \frac{\lambda_{obs} - \lambda_{em}}{\lambda_{em}} > 0 \text{ (alejamiento)}$$</div>
+    <!-- SIM 10: Efecto Doppler espectral -->
+    <div class="sim-wrap">
+      <div class="sim-title">CORRIMIENTO AL ROJO ESPECTRAL</div>
+      <canvas id="specCanvas" height="220"></canvas>
+      <div class="sim-controls">
+        <span class="sim-label">Velocidad de recesión:</span>
+        <input class="sim-slider" type="range" id="dopplerSlider" min="-0.5" max="0.9" step="0.01" value="0" style="width:150px" oninput="updateSpectrum()">
+        <span class="sim-label" id="dopplerVal">v = 0c</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>2. Radiación de Fondo de Microondas (CMB)</h3>
+    <p>Descubierta en 1965. Es la radiación térmica remanente de cuando el universo se volvió transparente (~380.000 años). Temperatura uniforme:</p>
+    <div class="mbox"><div class="mlabel">Temperatura CMB</div>$$T_{CMB} = 2.725 \text{ K}$$</div>
+    <!-- SIM 11: Mapa CMB -->
+    <div class="sim-wrap">
+      <div class="sim-title">MAPA SIMULADO DE LA CMB</div>
+      <div class="sim-hint">fluctuaciones ΔT/T ~ 10⁻⁵</div>
+      <canvas id="cmbCanvas" height="200"></canvas>
+      <div class="sim-controls">
+        <button class="sim-btn" onclick="generateCMB()">REGENERAR</button>
+        <span class="sim-label">Escala de fluctuaciones</span>
+      </div>
+    </div>
+    <div class="hl">🔑 La uniformidad de la CMB prueba que el universo temprano era extremadamente homogéneo. Las pequeñas fluctuaciones ($10^{-5}$) son las semillas de las galaxias actuales.</div>
+  </div>
+
+  <div class="card">
+    <h3>3. Abundancia de Elementos Ligeros</h3>
+    <div class="mbox"><div class="mlabel">Nucleosíntesis primordial predicha</div>$$\text{H} \approx 75\%, \quad {}^4\text{He} \approx 25\%, \quad \text{Li, D (trazas)}$$</div>
+    <p>Las observaciones de nubes primordiales de gas concuerdan con estas predicciones al nivel del 1%.</p>
+  </div>
+
+  <!-- DARK MATTER EXPLANATION -->
+  <div class="dm-banner">
+    <div class="dm-icon">🌑</div>
+    <div>
+      <div class="dm-title">¿Qué es la Materia Oscura?</div>
+      <p>La materia oscura es una forma de materia que <strong>no emite, absorbe ni refleja luz</strong> de ningún tipo —por eso no podemos verla directamente con ningún telescopio. No está hecha de átomos ordinarios: su naturaleza exacta sigue siendo uno de los <em>grandes misterios sin resolver de la física</em>. Sin embargo, sabemos con certeza que existe porque sus efectos gravitacionales son perfectamente medibles: altera las órbitas estelares dentro de las galaxias, dobla la trayectoria de la luz que pasa cerca (lente gravitacional) y determina cómo se agrupa la materia a gran escala en el universo.</p>
+      <p>Se estima que la materia oscura constituye aproximadamente el <strong>27% del contenido total del universo</strong>, frente a solo el 5% de materia ordinaria (átomos) y el 68% de energía oscura. En términos de masa, hay unas <strong>5 veces más materia oscura que materia visible</strong> en el universo.</p>
+    </div>
+  </div>
+
+  <!-- SIM 12: Galaxia espiral + materia oscura -->
+  <div class="card">
+    <h3>🌌 Simulación: Galaxia Espiral y Materia Oscura</h3>
+    <p>Las galaxias espirales como la Vía Láctea tienen brazos que albergan regiones de formación estelar. Sus estrellas orbitan el núcleo bajo la gravedad combinada de la materia visible <em>y</em> un vasto <strong>halo de materia oscura</strong> invisible que rodea y envuelve toda la galaxia.</p>
+    <div class="sim-wrap">
+      <div class="sim-title">GALAXIA ESPIRAL — VÍA LÁCTEA (MODELO)</div>
+      <div class="sim-hint">toggle halo de M. oscura</div>
+      <canvas id="galaxyCanvas" height="400"></canvas>
+      <div class="sim-controls">
+        <button class="sim-btn on" id="galPlayBtn" onclick="toggleGalaxy()">⏸ PAUSA</button>
+        <button class="sim-btn" id="dmHaloBtn" onclick="toggleDMHalo()">HALO M. OSCURA</button>
+        <span class="sim-label">Brazos:</span>
+        <input class="sim-slider" type="range" id="armSlider" min="2" max="6" step="1" value="4" oninput="resetGalaxy()">
+        <span class="sim-label" id="armVal">4</span>
+        <button class="sim-btn" onclick="resetGalaxy()">RESET</button>
+      </div>
+    </div>
+    <div class="hl">🔑 El <strong>halo de materia oscura</strong> (zona azulada semitransparente) se extiende mucho más allá del disco visible de la galaxia. Su masa domina la dinámica orbital de las estrellas externas.</div>
+  </div>
+
+  <!-- Rotation Curve -->
+  <div class="card">
+    <h3>📈 La Curva de Rotación Galáctica — la evidencia clave</h3>
+    <p>La evidencia más directa de la materia oscura viene de medir la <strong>velocidad orbital de las estrellas</strong> a distintas distancias del centro galáctico. Si solo existiera la materia visible, se esperaría que las estrellas lejanas orbitaran más lento (como los planetas exteriores del sistema solar). Pero las observaciones muestran exactamente lo contrario: la velocidad se mantiene casi constante o incluso aumenta hacia los bordes de la galaxia.</p>
+    <div class="mbox">
+      <div class="mlabel">Velocidad orbital esperada sin materia oscura</div>
+      $$v(r) = \sqrt{\frac{GM(r)}{r}} \xrightarrow{r \gg R_{gal}} \sqrt{\frac{GM_{vis}}{r}} \propto \frac{1}{\sqrt{r}}$$
+      <p class="note">Sin materia oscura: $v$ debería caer como $1/\sqrt{r}$ para $r$ grandes (igual que los planetas exteriores).</p>
+    </div>
+    <div class="mbox">
+      <div class="mlabel">Velocidad real observada (con materia oscura)</div>
+      $$v(r) \approx \text{constante} \quad \Rightarrow \quad M(r) \propto r$$
+      <p class="note">Si $v = $ cte, entonces $M(r) \propto r$: la masa sigue creciendo con el radio aunque ya no haya estrellas visibles → materia invisible.</p>
+    </div>
+    <div class="sim-wrap">
+      <div class="sim-title">CURVA DE ROTACIÓN GALÁCTICA</div>
+      <div class="sim-hint">hover para ver valores</div>
+      <canvas id="rotCurveCanvas" height="300"></canvas>
+      <div class="sim-controls">
+        <button class="sim-btn on" id="showDMCurveBtn" onclick="toggleDMCurve()">MATERIA OSCURA: ON</button>
+        <button class="sim-btn on" id="showVisCurveBtn" onclick="toggleVisCurve()">MATERIA VISIBLE: ON</button>
+        <button class="sim-btn on" id="showObsCurveBtn" onclick="toggleObsCurve()">CURVA OBSERVADA: ON</button>
+      </div>
+    </div>
+    <div class="hl">🔭 La curva de rotación "plana" fue observada por <strong>Vera Rubin</strong> en la década de 1970 midiendo galaxias espirales. Fue la evidencia más convincente de la existencia de materia oscura. Rubin dedicó décadas a esta investigación y se convirtió en una figura central de la astrofísica moderna.</div>
+  </div>
+
+  <div class="card">
+    <h3>¿Qué podría ser la materia oscura?</h3>
+    <p>A pesar de décadas de investigación, no sabemos aún de qué está hecha. Las principales hipótesis son:</p>
+    <div class="dm-candidates">
+      <div class="dm-cand">
+        <div class="dm-cand-name">WIMPs</div>
+        <p>Partículas masivas de interacción débil (<em>Weakly Interacting Massive Particles</em>). Predichas por teorías de supersimetría. Los detectores subterráneos las buscan sin éxito hasta ahora.</p>
+      </div>
+      <div class="dm-cand">
+        <div class="dm-cand-name">Axiones</div>
+        <p>Partículas hipotéticas muy ligeras, originalmente propuestas para resolver un problema distinto en física de partículas. Candidatas serias actualmente.</p>
+      </div>
+      <div class="dm-cand">
+        <div class="dm-cand-name">MACHOs</div>
+        <p>Objetos masivos compactos (<em>Massive Compact Halo Objects</em>): enanas marrones, agujeros negros primordiales. Se ha descartado que expliquen <em>toda</em> la materia oscura, pero podrían contribuir.</p>
+      </div>
+      <div class="dm-cand">
+        <div class="dm-cand-name">Neutrinos estériles</div>
+        <p>Variantes más masivas de los neutrinos que solo interactúan gravitacionalmente. No han sido detectados, pero son teóricamente atractivos.</p>
+      </div>
+    </div>
+    <div class="hl" style="margin-top:16px">🔑 <strong>Resumen para la PAES:</strong> La materia oscura no se ve, pero se detecta por sus efectos gravitacionales. La evidencia principal son las curvas de rotación galáctica planas: las estrellas externas orbitan demasiado rápido para la masa visible, lo que implica una masa adicional invisible distribuida en un halo esférico.</div>
+  </div>
+
+  <div class="evgrid">
+    <div class="evitem"><div class="icon">🔴</div><h5>Corrimiento al rojo</h5><p>Todas las galaxias distantes se alejan. El universo se expande.</p></div>
+    <div class="evitem"><div class="icon">📡</div><h5>CMB</h5><p>Radiación térmica remanente del universo primitivo, $T = 2.725$ K.</p></div>
+    <div class="evitem"><div class="icon">⚗️</div><h5>Abundancias</h5><p>Proporción H/He concuerda con nucleosíntesis primordial.</p></div>
+    <div class="evitem"><div class="icon">💫</div><h5>Supernovas Ia</h5><p>Revelan expansión acelerada → energía oscura ($\Lambda$).</p></div>
+    <div class="evitem"><div class="icon">🌑</div><h5>Materia oscura</h5><p>Curvas de rotación galáctica planas revelan masa invisible que domina la dinámica de las galaxias.</p></div>
+    <div class="evitem"><div class="icon">🌌</div><h5>Estructura cósmica</h5><p>Filamentos y vacíos coherentes con fluctuaciones cuánticas iniciales.</p></div>
+    <div class="evitem"><div class="icon">📏</div><h5>Edad del universo</h5><p>Estrellas más viejas son menores a $13.8 \times 10^9$ años.</p></div>
+  </div>
+</section>
+
+<!-- ═══════════════ UNIDADES ═══════════════ -->
+<section id="unidades" class="section">
+  <div class="sec-title">Unidades Astronómicas</div>
+  <div class="sec-sub">Las escalas del cosmos — de metros a megapársecs</div>
+
+  <!-- Intro -->
+  <div class="card">
+    <h3>¿Por qué necesitamos unidades especiales?</h3>
+    <p>Las distancias en el universo son tan enormes que el metro o el kilómetro resultan completamente inútiles para expresarlas. Decir que la distancia al Sol es <strong>149.597.870.700 metros</strong> no ayuda a visualizar nada. Por eso la astronomía usa sus propias unidades, diseñadas para que los números sean manejables y tengan sentido físico intuitivo.</p>
+    <p>Hay tres unidades fundamentales que debes dominar para la PAES, cada una apropiada para una escala diferente del cosmos: la <em>Unidad Astronómica</em> para el sistema solar, el <em>año luz</em> para distancias interestelares, y el <em>pársec</em> para distancias galácticas y extragalácticas.</p>
+  </div>
+
+  <!-- Unit cards -->
+  <div class="unit-trio">
+
+    <div class="unit-card ua">
+      <div class="unit-symbol">UA</div>
+      <div class="unit-name">Unidad Astronómica</div>
+      <div class="unit-def">Distancia media entre la Tierra y el Sol</div>
+      <div class="mbox" style="margin:14px 0 10px">
+        <div class="mlabel">Definición exacta (desde 2012)</div>
+        $$1\,\text{UA} = 149{,}597{,}870{,}700\,\text{m} \approx 1.496 \times 10^{11}\,\text{m}$$
+      </div>
+      <p class="unit-desc">La UA es la regla estándar del sistema solar. Es perfecta para comparar órbitas planetarias: Marte está a 1,52 UA, Júpiter a 5,2 UA, Neptuno a 30 UA. Cuando Kepler escribió su 3ª ley con $a$ en UA y $T$ en años, la constante de proporcionalidad vale exactamente 1, lo que simplifica enormemente los cálculos.</p>
+      <div class="unit-uses">
+        <span class="unit-tag">Órbitas planetarias</span>
+        <span class="unit-tag">Ley de Kepler</span>
+        <span class="unit-tag">Paralaje solar</span>
+      </div>
+    </div>
+
+    <div class="unit-card al">
+      <div class="unit-symbol">al</div>
+      <div class="unit-name">Año Luz</div>
+      <div class="unit-def">Distancia que recorre la luz en 1 año</div>
+      <div class="mbox" style="margin:14px 0 10px">
+        <div class="mlabel">Definición</div>
+        $$1\,\text{al} = c \cdot (1\,\text{yr}) = 9.461 \times 10^{15}\,\text{m}$$
+        <p class="note">$c = 2.998 \times 10^8$ m/s &nbsp;·&nbsp; $1\,\text{año} = 3.156 \times 10^7$ s</p>
+      </div>
+      <p class="unit-desc">El año luz no es una unidad de tiempo, ¡es de distancia! Dice cuánto avanza la luz —lo más rápido que puede viajar algo en el universo— en un año completo. La estrella más cercana al Sol, Próxima Centauri, está a 4,24 años luz. El centro de la Vía Láctea está a ~26.000 años luz. Cuando ves una estrella a 100 años luz, la estás viendo como era hace 100 años.</p>
+      <div class="unit-uses">
+        <span class="unit-tag">Distancias estelares</span>
+        <span class="unit-tag">Galaxias cercanas</span>
+        <span class="unit-tag">Viaje en el tiempo visual</span>
+      </div>
+    </div>
+
+    <div class="unit-card pc">
+      <div class="unit-symbol">pc</div>
+      <div class="unit-name">Pársec</div>
+      <div class="unit-def">Distancia a la que 1 UA subtiende 1 segundo de arco</div>
+      <div class="mbox" style="margin:14px 0 10px">
+        <div class="mlabel">Definición geométrica</div>
+        $$1\,\text{pc} = \frac{1\,\text{UA}}{\tan(1'')} \approx \frac{1\,\text{UA}}{4.848\times10^{-6}\,\text{rad}}$$
+        $$1\,\text{pc} \approx 3.086 \times 10^{16}\,\text{m} \approx 3.26\,\text{al}$$
+      </div>
+      <p class="unit-desc">El pársec viene de <em>paralaje-segundo de arco</em>. Si una estrella tiene un paralaje anual de 1 segundo de arco (1/3600 de grado), está a 1 pársec. Es la unidad preferida por los astrónomos profesionales: la distancia al centro galáctico es ~8.5 kpc, las galaxias del Grupo Local están a ~1 Mpc, y el universo observable tiene radio ~14.000 Mpc.</p>
+      <div class="unit-uses">
+        <span class="unit-tag">Distancias galácticas</span>
+        <span class="unit-tag">Cúmulos de galaxias</span>
+        <span class="unit-tag">Cosmología</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Conversion table -->
+  <div class="card">
+    <h3>Tabla de conversiones clave</h3>
+    <div style="overflow-x:auto">
+    <table class="unit-table">
+      <thead><tr>
+        <th>Unidad</th><th>En metros</th><th>En UA</th><th>En años luz</th><th>En pársecs</th>
+      </tr></thead>
+      <tbody>
+        <tr><td class="ut-name">1 UA</td><td>$1.496\times10^{11}$ m</td><td>= 1 UA</td><td>$\approx$ 8,317 min-luz</td><td>$4.848\times10^{-6}$ pc</td></tr>
+        <tr><td class="ut-name">1 año luz</td><td>$9.461\times10^{15}$ m</td><td>$\approx$ 63.241 UA</td><td>= 1 al</td><td>$\approx$ 0,3066 pc</td></tr>
+        <tr><td class="ut-name">1 pársec</td><td>$3.086\times10^{16}$ m</td><td>$\approx$ 206.265 UA</td><td>$\approx$ 3,262 al</td><td>= 1 pc</td></tr>
+        <tr><td class="ut-name">1 kpc</td><td>$3.086\times10^{19}$ m</td><td>$\approx 2.06\times10^8$ UA</td><td>$\approx$ 3.262 al</td><td>= 1.000 pc</td></tr>
+        <tr><td class="ut-name">1 Mpc</td><td>$3.086\times10^{22}$ m</td><td>$\approx 2.06\times10^{11}$ UA</td><td>$\approx 3.26\times10^6$ al</td><td>$= 10^6$ pc</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+
+  <!-- Scale visualizer -->
+  <div class="card">
+    <h3>🔭 Visualizador de Escalas Cósmicas</h3>
+    <p>Explora cómo se comparan las distancias del cosmos. Haz click en cualquier objeto para centrarlo y ver su distancia en las distintas unidades.</p>
+    <div class="sim-wrap">
+      <div class="sim-title">ESCALA DE DISTANCIAS ASTRONÓMICAS</div>
+      <div class="sim-hint">click = seleccionar</div>
+      <canvas id="scaleCanvas" height="360"></canvas>
+      <div class="sim-controls">
+        <button class="sim-btn" onclick="zoomScaleIn()">＋ ZOOM</button>
+        <button class="sim-btn" onclick="zoomScaleOut()">－ ZOOM</button>
+        <button class="sim-btn" onclick="resetScaleView()">RESET</button>
+        <span class="sim-label" id="scaleRangeLabel">Sistema Solar</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Period -->
+  <div class="card">
+    <h3>⏱ Período de Oscilación / Período Orbital</h3>
+    <p>El <strong>período</strong> ($T$) es el tiempo que tarda un objeto en completar un ciclo completo. En astronomía, el concepto más relevante es el <strong>período orbital</strong>: el tiempo que demora un cuerpo en dar una vuelta completa alrededor del objeto que orbita.</p>
+    <div class="mbox">
+      <div class="mlabel">Período orbital (órbita circular)</div>
+      $$T = \frac{2\pi r}{v} = 2\pi\sqrt{\frac{r^3}{GM}}$$
+      <p class="note">$r$ = radio de la órbita &nbsp;·&nbsp; $v$ = velocidad orbital &nbsp;·&nbsp; $G$ = constante gravitacional &nbsp;·&nbsp; $M$ = masa del cuerpo central</p>
+    </div>
+    <div class="mbox">
+      <div class="mlabel">Relación con la 3ª Ley de Kepler</div>
+      $$T^2 = \frac{4\pi^2}{GM}\,a^3 \quad \Longrightarrow \quad T = \frac{2\pi}{\sqrt{GM}}\,a^{3/2}$$
+      <p class="note">Para el sistema solar: si $a$ está en UA y $T$ en años terrestres, entonces $T^2 = a^3$ (la constante vale exactamente 1).</p>
+    </div>
+    <div class="hl">🔑 <strong>No confundas</strong> el período de <em>traslación</em> (vuelta completa alrededor del Sol) con el período de <em>rotación</em> (vuelta sobre el propio eje). La Tierra tiene $T_{trs} = 1$ año y $T_{rot} = 1$ día.</div>
+
+    <!-- Period comparison table -->
+    <div style="overflow-x:auto;margin-top:18px">
+    <table class="unit-table">
+      <thead><tr><th>Cuerpo</th><th>$a$ (UA)</th><th>$T$ orbital</th><th>$T$ rotación</th></tr></thead>
+      <tbody>
+        <tr><td class="ut-name">Mercurio</td><td>0,387</td><td>88,0 días</td><td>58,6 días</td></tr>
+        <tr><td class="ut-name">Venus</td><td>0,723</td><td>224,7 días</td><td>243,0 días</td></tr>
+        <tr><td class="ut-name">Tierra</td><td>1,000</td><td>365,25 días</td><td>23 h 56 min</td></tr>
+        <tr><td class="ut-name">Marte</td><td>1,524</td><td>687 días</td><td>24 h 37 min</td></tr>
+        <tr><td class="ut-name">Júpiter</td><td>5,203</td><td>11,86 años</td><td>9 h 55 min</td></tr>
+        <tr><td class="ut-name">Saturno</td><td>9,537</td><td>29,46 años</td><td>10 h 33 min</td></tr>
+        <tr><td class="ut-name">Neptuno</td><td>30,07</td><td>164,8 años</td><td>16 h 6 min</td></tr>
+        <tr><td class="ut-name">Luna</td><td>0,00257</td><td>27,3 días</td><td>27,3 días*</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p style="font-size:.82rem;color:var(--muted);margin-top:8px">* La Luna tiene rotación síncrona: su período de rotación coincide con el de traslación, por eso siempre vemos la misma cara.</p>
+  </div>
+
+  <!-- Parallax -->
+  <div class="card">
+    <h3>📐 Paralaje Estelar — cómo medimos distancias</h3>
+    <p>El <strong>paralaje</strong> es el desplazamiento aparente de una estrella cercana respecto a las estrellas de fondo, visto desde dos posiciones distintas de la Tierra en su órbita (separadas 6 meses). El ángulo de paralaje $p$ (en segundos de arco) se relaciona directamente con la distancia:</p>
+    <div class="mbox">
+      <div class="mlabel">Distancia por paralaje</div>
+      $$d\,[\text{pc}] = \frac{1}{p\,[\text{arcsec}]}$$
+      <p class="note">Si una estrella tiene $p = 0.5''$, está a $d = 1/0.5 = 2$ pc. &nbsp;·&nbsp; Si $p = 0.1''$, está a 10 pc.</p>
+    </div>
+    <div class="sim-wrap">
+      <div class="sim-title">PARALAJE ESTELAR — ANIMACIÓN</div>
+      <canvas id="parallaxCanvas" height="300"></canvas>
+      <div class="sim-controls">
+        <span class="sim-label">Distancia a la estrella:</span>
+        <input class="sim-slider" type="range" id="parallaxDist" min="1" max="20" step="0.5" value="4" style="width:140px" oninput="drawParallax()">
+        <span class="sim-label" id="parallaxDistVal">4 pc · p = 0,25″</span>
+        <button class="sim-btn on" id="parallaxPlayBtn" onclick="toggleParallax()">⏸ PAUSA</button>
+      </div>
+    </div>
+    <div class="hl">🔑 El método del paralaje solo funciona para estrellas relativamente cercanas (hasta ~1.000 pc con satélites como <em>Hipparcos</em> y <em>Gaia</em>). Para distancias mayores se usan otros métodos: cefeidas variables, supernovas Ia, redshift.</div>
+  </div>
+
+  <!-- Velocity of light travel times -->
+  <div class="card">
+    <h3>💡 Tiempos de viaje de la luz</h3>
+    <p>La luz viaja a $c = 299.792.458$ m/s —exactamente. Este valor es tan importante que define el metro. Conocer cuánto tarda la luz en llegar desde distintos objetos nos da una perspectiva poderosa sobre la escala del cosmos:</p>
+    <div class="light-travel-grid">
+      <div class="lt-item"><div class="lt-time">8 min 20 s</div><div class="lt-obj">☀️ Sol</div><div class="lt-dist">1 UA = 150 millones km</div></div>
+      <div class="lt-item"><div class="lt-time">1,3 s</div><div class="lt-obj">🌕 Luna</div><div class="lt-dist">384.400 km</div></div>
+      <div class="lt-item"><div class="lt-time">4 min 22 s</div><div class="lt-obj">♂️ Marte (mín.)</div><div class="lt-dist">~0,52 UA</div></div>
+      <div class="lt-item"><div class="lt-time">5 h 28 min</div><div class="lt-obj">🔵 Neptuno</div><div class="lt-dist">~30 UA</div></div>
+      <div class="lt-item"><div class="lt-time">4,24 años</div><div class="lt-obj">⭐ Próxima Centauri</div><div class="lt-dist">1,30 pc</div></div>
+      <div class="lt-item"><div class="lt-time">26.000 años</div><div class="lt-obj">🌌 Centro Vía Láctea</div><div class="lt-dist">~8,5 kpc</div></div>
+      <div class="lt-item"><div class="lt-time">2,5 millones años</div><div class="lt-obj">🌀 Andrómeda</div><div class="lt-dist">~770 kpc</div></div>
+      <div class="lt-item"><div class="lt-time">13,8 mil millones años</div><div class="lt-obj">🌠 Límite observable</div><div class="lt-dist">~14.000 Mpc</div></div>
+    </div>
+    <div class="hl">🔑 Cuando observamos Andrómeda, la estamos viendo como era hace 2,5 millones de años. Los telescopios son, en cierta forma, <strong>máquinas del tiempo</strong>: cuanto más lejos miramos, más atrás en el tiempo vemos.</div>
+  </div>
+
+  <!-- Quick reference -->
+  <div class="card">
+    <h3>📋 Resumen rápido para la PAES</h3>
+    <div class="qref-grid">
+      <div class="qref-item"><span class="qref-sym">1 UA</span><span class="qref-eq">≈ $1.5 \times 10^{11}$ m</span><span class="qref-tip">Tierra–Sol</span></div>
+      <div class="qref-item"><span class="qref-sym">1 al</span><span class="qref-eq">≈ $9.46 \times 10^{15}$ m</span><span class="qref-tip">$c \times$ 1 año</span></div>
+      <div class="qref-item"><span class="qref-sym">1 pc</span><span class="qref-eq">≈ 3,26 al ≈ 206.265 UA</span><span class="qref-tip">paralaje 1″</span></div>
+      <div class="qref-item"><span class="qref-sym">$T^2 = a^3$</span><span class="qref-eq">($T$ en años, $a$ en UA)</span><span class="qref-tip">Kepler 3ª</span></div>
+      <div class="qref-item"><span class="qref-sym">$c$</span><span class="qref-eq">$= 3 \times 10^8$ m/s</span><span class="qref-tip">velocidad de la luz</span></div>
+      <div class="qref-item"><span class="qref-sym">$d$ [pc]</span><span class="qref-eq">$= 1/p$ [″]</span><span class="qref-tip">paralaje</span></div>
+    </div>
+  </div>
+
+</section>
+
+
+<section id="quiz" class="section">
+  <div class="sec-title">Ejercicios estilo PAES</div>
+  <div class="sec-sub">Pon a prueba tus conocimientos</div>
+  <div class="qscore"><span id="scoreVal">0 / 0</span>respondidas correctamente</div>
+
+  <div class="qcard" data-q="1" data-ans="B">
+    <div class="qq">1. ¿Cuál de los siguientes aportó la <em>evidencia observacional directa</em> más importante para apoyar el modelo heliocéntrico?</div>
+    <div class="qopts">
+      <div class="qopt" onclick="ans(this,1,'A')"><span class="oletter">A</span>Aristóteles, al proponer las esferas cristalinas geocéntricas.</div>
+      <div class="qopt" onclick="ans(this,1,'B')"><span class="oletter">B</span>Galileo, al observar las fases completas de Venus con el telescopio.</div>
+      <div class="qopt" onclick="ans(this,1,'C')"><span class="oletter">C</span>Copérnico, al publicar <em>De revolutionibus</em>.</div>
+      <div class="qopt" onclick="ans(this,1,'D')"><span class="oletter">D</span>Kepler, al demostrar matemáticamente órbitas elípticas.</div>
+    </div>
+    <div class="qfb">Las fases completas de Venus sólo son posibles si Venus orbita al Sol. Kepler y Copérnico hicieron aportes teórico-matemáticos, no observacionales directos.</div>
+  </div>
+
+  <div class="qcard" data-q="2" data-ans="C">
+    <div class="qq">2. Según la 3ª Ley de Kepler, si un exoplaneta tiene semieje mayor $a = 4$ UA, ¿cuál es su período orbital? (Use $T_\oplus = 1$ año, $a_\oplus = 1$ UA)</div>
+    <div class="qopts">
+      <div class="qopt" onclick="ans(this,2,'A')"><span class="oletter">A</span>4 años</div>
+      <div class="qopt" onclick="ans(this,2,'B')"><span class="oletter">B</span>16 años</div>
+      <div class="qopt" onclick="ans(this,2,'C')"><span class="oletter">C</span>8 años</div>
+      <div class="qopt" onclick="ans(this,2,'D')"><span class="oletter">D</span>64 años</div>
+    </div>
+    <div class="qfb">$T^2 = a^3 \Rightarrow T^2 = 4^3 = 64 \Rightarrow T = \sqrt{64} = 8$ años. La relación es $T \propto a^{3/2}$.</div>
+  </div>
+
+  <div class="qcard" data-q="3" data-ans="D">
+    <div class="qq">3. Según la Ley de Gravitación Universal de Newton, ¿qué ocurre con la fuerza gravitacional entre dos cuerpos si la distancia entre ellos se <em>triplica</em>?</div>
+    <div class="qopts">
+      <div class="qopt" onclick="ans(this,3,'A')"><span class="oletter">A</span>Se reduce a un tercio.</div>
+      <div class="qopt" onclick="ans(this,3,'B')"><span class="oletter">B</span>Se reduce a la mitad.</div>
+      <div class="qopt" onclick="ans(this,3,'C')"><span class="oletter">C</span>Se reduce a un sexto.</div>
+      <div class="qopt" onclick="ans(this,3,'D')"><span class="oletter">D</span>Se reduce a un noveno ($1/9$).</div>
+    </div>
+    <div class="qfb">$F \propto 1/r^2$. Si $r \to 3r$, entonces $F \to F/(3)^2 = F/9$. La fuerza queda reducida a $1/9$ de su valor original.</div>
+  </div>
+
+  <div class="qcard" data-q="4" data-ans="A">
+    <div class="qq">4. La Radiación de Fondo de Microondas (CMB) es una evidencia del Big Bang porque:</div>
+    <div class="qopts">
+      <div class="qopt" onclick="ans(this,4,'A')"><span class="oletter">A</span>Corresponde a la radiación térmica emitida cuando el universo se enfrió y se volvió transparente, predicha por el modelo.</div>
+      <div class="qopt" onclick="ans(this,4,'B')"><span class="oletter">B</span>Es la luz de las primeras estrellas que se formaron.</div>
+      <div class="qopt" onclick="ans(this,4,'C')"><span class="oletter">C</span>Proviene del Sol y se detecta en todo el sistema solar.</div>
+      <div class="qopt" onclick="ans(this,4,'D')"><span class="oletter">D</span>Fue producida durante la nucleosíntesis de elementos pesados.</div>
+    </div>
+    <div class="qfb">La CMB se originó en la recombinación (~380.000 años después del Big Bang): protones y electrones formaron átomos, el universo se volvió transparente y esa radiación aún viaja por el cosmos con $T = 2.725$ K.</div>
+  </div>
+
+  <div class="qcard" data-q="5" data-ans="B">
+    <div class="qq">5. Según la 2ª Ley de Kepler, ¿en qué punto de su órbita elíptica se mueve más rápido un planeta?</div>
+    <div class="qopts">
+      <div class="qopt" onclick="ans(this,5,'A')"><span class="oletter">A</span>En el afelio (punto más lejano al Sol).</div>
+      <div class="qopt" onclick="ans(this,5,'B')"><span class="oletter">B</span>En el perihelio (punto más cercano al Sol).</div>
+      <div class="qopt" onclick="ans(this,5,'C')"><span class="oletter">C</span>En los extremos del semieje menor.</div>
+      <div class="qopt" onclick="ans(this,5,'D')"><span class="oletter">D</span>La velocidad es constante en todos los puntos.</div>
+    </div>
+    <div class="qfb">La ley de áreas implica conservación del momento angular. En el perihelio, el radio vector $r$ es mínimo, por lo que la velocidad $v$ debe ser máxima para que $L = mvr$ se conserve.</div>
+  </div>
+
+  <div class="qcard" data-q="6" data-ans="C">
+    <div class="qq">6. Newton demostró que la Ley de Gravitación Universal con $F \propto 1/r^2$ es consistente con las leyes de Kepler. ¿Cuál de estas afirmaciones es correcta?</div>
+    <div class="qopts">
+      <div class="qopt" onclick="ans(this,6,'A')"><span class="oletter">A</span>Newton usó la 1ª ley de Kepler para derivar que $F \propto r$.</div>
+      <div class="qopt" onclick="ans(this,6,'B')"><span class="oletter">B</span>La 2ª ley de Kepler implica que la fuerza gravitacional es repulsiva.</div>
+      <div class="qopt" onclick="ans(this,6,'C')"><span class="oletter">C</span>La 3ª ley de Kepler ($T^2 \propto a^3$) implica que $F \propto 1/r^2$ para órbitas circulares.</div>
+      <div class="qopt" onclick="ans(this,6,'D')"><span class="oletter">D</span>Newton y Kepler trabajaron juntos para derivar la ley gravitacional.</div>
+    </div>
+    <div class="qfb">Para órbita circular: $F = mv^2/r$ y $v = 2\pi r/T$, con $T^2 \propto r^3$ (Kepler 3ª). Sustituyendo: $F \propto r/T^2 \propto r/r^3 = 1/r^2$. Newton nació el año que murió Galileo (1643) y murió décadas después de Kepler (1630).</div>
+  </div>
+
+  <div class="qcard" data-q="7" data-ans="D">
+    <div class="qq">7. El modelo de Ptolomeo introdujo los <em>epiciclos</em> principalmente para explicar:</div>
+    <div class="qopts">
+      <div class="qopt" onclick="ans(this,7,'A')"><span class="oletter">A</span>La existencia de las lunas de Júpiter.</div>
+      <div class="qopt" onclick="ans(this,7,'B')"><span class="oletter">B</span>Las fases completas de Venus.</div>
+      <div class="qopt" onclick="ans(this,7,'C')"><span class="oletter">C</span>La forma elíptica de las órbitas.</div>
+      <div class="qopt" onclick="ans(this,7,'D')"><span class="oletter">D</span>El movimiento retrógrado aparente de los planetas exteriores.</div>
+    </div>
+    <div class="qfb">En el modelo geocéntrico, los planetas exteriores parecen retroceder periódicamente. Ptolomeo introdujo los epiciclos (órbitas circulares sobre la órbita principal) para replicar este comportamiento sin abandonar el geocentrismo.</div>
+  </div>
+
+</section>
+</main>
+
+<script>
+// ══════════════════════════════════════════════════════════
+//  STARFIELD BACKGROUND
+// ══════════════════════════════════════════════════════════
+const bgCanvas = document.getElementById('bg');
+const bgCtx = bgCanvas.getContext('2d');
+let bgStars = [];
+function resizeBg(){bgCanvas.width=window.innerWidth;bgCanvas.height=window.innerHeight}
+function initBg(){bgStars=[];for(let i=0;i<280;i++)bgStars.push({x:Math.random()*bgCanvas.width,y:Math.random()*bgCanvas.height,r:Math.random()*1.4+.2,a:Math.random(),da:(Math.random()-.5)*.003})}
+function drawBg(){bgCtx.clearRect(0,0,bgCanvas.width,bgCanvas.height);bgStars.forEach(s=>{s.a+=s.da;if(s.a<.08||s.a>1)s.da*=-1;bgCtx.beginPath();bgCtx.arc(s.x,s.y,s.r,0,Math.PI*2);bgCtx.fillStyle=`rgba(220,225,255,${s.a})`;bgCtx.fill()});requestAnimationFrame(drawBg)}
+resizeBg();initBg();drawBg();
+window.addEventListener('resize',()=>{resizeBg();initBg()});
+
+// ══════════════════════════════════════════════════════════
+//  NAV
+// ══════════════════════════════════════════════════════════
+const secMap={modelos:0,kepler:1,newton:2,universo:3,evidencias:4,unidades:5,quiz:6};
+function showSec(id){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('nav button')[secMap[id]].classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  setTimeout(()=>{
+    if(window.renderMathInElement)renderMathInElement(document.getElementById(id),{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});
+  },60);
+  // Init sims on demand
+  if(id==='modelos'){initSolar();initComp()}
+  if(id==='kepler'){drawEllipse();initAreas();drawKeplerChart()}
+  if(id==='newton'){updateGravChart();initOrbit();drawField()}
+  if(id==='universo'){initExpansion()}
+  if(id==='unidades'){initScaleCanvas();drawParallax();}
+  if(id==='evidencias'){updateSpectrum();generateCMB();initGalaxy();setTimeout(()=>{const rc=document.getElementById('rotCurveCanvas');if(rc){rc.width=rc.offsetWidth*devicePixelRatio||800;rc.height=300*(rc.width/800)||300;rc.style.height='300px';}drawRotCurve()},80)}
+}
+function showT(id){
+  document.querySelectorAll('.tc').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.tbtn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tt-'+id).classList.add('active');
+  event.target.classList.add('active');
+  if(id==='bb'){setTimeout(()=>initExpansion(),50)}
+  setTimeout(()=>{if(window.renderMathInElement)renderMathInElement(document.getElementById('tt-'+id),{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})},60);
+}
+
+// ══════════════════════════════════════════════════════════
+//  SIM 1: SOLAR SYSTEM
+// ══════════════════════════════════════════════════════════
+let solarAF,solarPlaying=true,showOrbits=true,showLabels=true;
+const planets=[
+  {name:'Mercurio',a:.39,color:'#b5b5b5',r:3,T:0.241},
+  {name:'Venus',   a:.72,color:'#e8c87a',r:5,T:0.615},
+  {name:'Tierra',  a:1,  color:'#4fc3f7',r:5.5,T:1},
+  {name:'Marte',   a:1.52,color:'#e06030',r:4,T:1.88},
+  {name:'Júpiter', a:5.2,color:'#c8a87a',r:11,T:11.86},
+  {name:'Saturno', a:7.2,color:'#e8d8a0',r:9,T:29.46},
+  {name:'Urano',   a:9.5,color:'#7ef8f0',r:7,T:84},
+  {name:'Neptuno', a:11.5,color:'#6080f8',r:6.5,T:165}
+];
+let solarAngles=planets.map(()=>Math.random()*Math.PI*2);
+let solarHover=-1;
+function initSolar(){
+  const c=document.getElementById('solarCanvas');
+  c.width=c.offsetWidth*devicePixelRatio||800;c.height=420*devicePixelRatio||420;
+  c.style.height='420px';
+  c.onmousemove=e=>{
+    const rect=c.getBoundingClientRect(),mx=(e.clientX-rect.left)*(c.width/rect.width),my=(e.clientY-rect.top)*(c.height/rect.height);
+    const cx=c.width/2,cy=c.height/2,scale=getSolarScale(c);
+    solarHover=-1;
+    planets.forEach((p,i)=>{
+      const x=cx+Math.cos(solarAngles[i])*p.a*scale,y=cy+Math.sin(solarAngles[i])*p.a*scale;
+      if(Math.hypot(mx-x,my-y)<p.r*2+8)solarHover=i;
+    });
+  };
+  c.onmouseleave=()=>solarHover=-1;
+  if(solarAF)cancelAnimationFrame(solarAF);
+  animSolar();
+}
+function getSolarScale(c){return Math.min(c.width,c.height)/2/(planets[planets.length-1].a+1.5)}
+function animSolar(){
+  const c=document.getElementById('solarCanvas');if(!c)return;
+  const ctx=c.getContext('2d'),W=c.width,H=c.height,cx=W/2,cy=H/2,scale=getSolarScale(c);
+  const speed=parseFloat(document.getElementById('solarSpeed').value);
+  ctx.clearRect(0,0,W,H);
+  // Sun glow
+  const sg=ctx.createRadialGradient(cx,cy,0,cx,cy,30);
+  sg.addColorStop(0,'rgba(255,230,100,1)');sg.addColorStop(.5,'rgba(255,150,30,.8)');sg.addColorStop(1,'rgba(255,100,0,0)');
+  ctx.beginPath();ctx.arc(cx,cy,30,0,Math.PI*2);ctx.fillStyle=sg;ctx.fill();
+  ctx.beginPath();ctx.arc(cx,cy,12,0,Math.PI*2);ctx.fillStyle='#fff8e0';ctx.fill();
+
+  planets.forEach((p,i)=>{
+    // orbit
+    if(showOrbits){ctx.beginPath();ctx.arc(cx,cy,p.a*scale,0,Math.PI*2);ctx.strokeStyle='rgba(255,255,255,0.1)';ctx.lineWidth=1;ctx.stroke()}
+    solarAngles[i]+=speed*(2*Math.PI/p.T)*0.003;
+    const x=cx+Math.cos(solarAngles[i])*p.a*scale,y=cy+Math.sin(solarAngles[i])*p.a*scale;
+    // planet glow
+    const pg=ctx.createRadialGradient(x,y,0,x,y,p.r*2.5);
+    pg.addColorStop(0,p.color+'cc');pg.addColorStop(1,p.color+'00');
+    ctx.beginPath();ctx.arc(x,y,p.r*2.5,0,Math.PI*2);ctx.fillStyle=pg;ctx.fill();
+    ctx.beginPath();ctx.arc(x,y,p.r,0,Math.PI*2);ctx.fillStyle=p.color;ctx.fill();
+    if(showLabels||solarHover===i){
+      ctx.font=`${11*(c.width/800)}px IBM Plex Mono,monospace`;
+      ctx.fillStyle=solarHover===i?'#fff':'rgba(200,210,230,0.7)';
+      ctx.fillText(p.name,x+p.r+5,y+4);
+    }
+  });
+  if(solarPlaying)solarAF=requestAnimationFrame(animSolar);
+}
+function toggleSolar(){solarPlaying=!solarPlaying;document.getElementById('solarPlayBtn').textContent=solarPlaying?'⏸ PAUSA':'▶ PLAY';document.getElementById('solarPlayBtn').classList.toggle('on',solarPlaying);if(solarPlaying)animSolar()}
+function toggleOrbits(){showOrbits=!showOrbits}
+function toggleLabels(){showLabels=!showLabels}
+document.getElementById('solarSpeed').oninput=function(){document.getElementById('solarSpeedVal').textContent=parseFloat(this.value).toFixed(1)+'×'}
+
+// ══════════════════════════════════════════════════════════
+//  SIM 2: GEOCENTRIC VS HELIOCENTRIC
+// ══════════════════════════════════════════════════════════
+let compAF,compPlaying=true,compAngle=0,earthAngle=0;
+function initComp(){
+  const c=document.getElementById('compCanvas');
+  c.width=c.offsetWidth*devicePixelRatio||800;c.height=340*(c.width/800)||340;
+  c.style.height='340px';
+  if(compAF)cancelAnimationFrame(compAF);
+  animComp();
+}
+function resetComp(){compAngle=0;earthAngle=0;}
+function animComp(){
+  const c=document.getElementById('compCanvas');if(!c)return;
+  const ctx=c.getContext('2d'),W=c.width,H=c.height;
+  const pA=parseFloat(document.getElementById('compPlanet').value);
+  compAngle+=0.012;earthAngle+=0.012/1.0;
+  ctx.clearRect(0,0,W,H);
+  const hw=W/2,midX=hw/2,midX2=hw+hw/2;
+  ctx.fillStyle='rgba(20,20,40,0.95)';ctx.fillRect(0,0,W,H);
+  // divider
+  ctx.strokeStyle='rgba(79,195,247,0.15)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(hw,0);ctx.lineTo(hw,H);ctx.stroke();
+  // labels
+  ctx.font=`${10*(W/800)}px IBM Plex Mono,monospace`;
+  ctx.fillStyle='rgba(255,123,44,0.8)';ctx.fillText('GEOCÉNTRICO (PTOLOMEO)',midX-50*(W/800),18*(H/340));
+  ctx.fillStyle='rgba(245,200,66,0.8)';ctx.fillText('HELIOCÉNTRICO (COPÉRNICO)',midX2-55*(W/800),18*(H/340));
+
+  const cy=H/2,sc=Math.min(hw,H)/2*0.82;
+
+  // ── GEOCENTRIC (left) ──
+  // Earth at center
+  ctx.beginPath();ctx.arc(midX,cy,6*(W/800),0,Math.PI*2);ctx.fillStyle='#4fc3f7';ctx.fill();
+  ctx.font=`${9*(W/800)}px IBM Plex Mono,monospace`;ctx.fillStyle='#aaa';ctx.fillText('Tierra',midX+8*(W/800),cy-8*(H/340));
+  // Sun orbit
+  const gSunR=0.5*sc;
+  ctx.beginPath();ctx.arc(midX,cy,gSunR,0,Math.PI*2);ctx.strokeStyle='rgba(255,255,255,0.08)';ctx.lineWidth=1;ctx.stroke();
+  const gSunX=midX+Math.cos(earthAngle*(-1))*gSunR,gSunY=cy+Math.sin(earthAngle*(-1))*gSunR;
+  ctx.beginPath();ctx.arc(gSunX,gSunY,10*(W/800),0,Math.PI*2);ctx.fillStyle='#ffe070';ctx.fill();
+  ctx.fillStyle='#aaa';ctx.fillText('Sol',gSunX+12*(W/800),gSunY);
+  // Planet deferent
+  const gDefR=pA<1?0.35*sc:0.78*sc;
+  ctx.beginPath();ctx.arc(midX,cy,gDefR,0,Math.PI*2);ctx.strokeStyle='rgba(255,255,255,0.07)';ctx.stroke();
+  // Planet epicycle center
+  const gEpX=midX+Math.cos(compAngle*0.5)*gDefR,gEpY=cy+Math.sin(compAngle*0.5)*gDefR;
+  // Epicycle
+  const gEpR=0.14*sc;
+  ctx.beginPath();ctx.arc(gEpX,gEpY,gEpR,0,Math.PI*2);ctx.strokeStyle='rgba(200,150,255,0.2)';ctx.stroke();
+  const gPX=gEpX+Math.cos(compAngle*2.5)*gEpR,gPY=gEpY+Math.sin(compAngle*2.5)*gEpR;
+  ctx.beginPath();ctx.arc(gPX,gPY,5*(W/800),0,Math.PI*2);ctx.fillStyle='#e06030';ctx.fill();
+  ctx.fillStyle='#aaa';ctx.fillText(document.getElementById('compPlanet').options[document.getElementById('compPlanet').selectedIndex].text,gPX+8*(W/800),gPY);
+  // epicycle radius line
+  ctx.beginPath();ctx.moveTo(gEpX,gEpY);ctx.lineTo(gPX,gPY);ctx.strokeStyle='rgba(200,150,255,0.3)';ctx.lineWidth=1;ctx.stroke();
+  ctx.beginPath();ctx.moveTo(midX,cy);ctx.lineTo(gEpX,gEpY);ctx.strokeStyle='rgba(200,150,255,0.2)';ctx.stroke();
+
+  // ── HELIOCENTRIC (right) ──
+  ctx.beginPath();ctx.arc(midX2,cy,11*(W/800),0,Math.PI*2);ctx.fillStyle='#ffe070';ctx.fill();
+  ctx.fillStyle='#aaa';ctx.fillText('Sol',midX2+12*(W/800),cy);
+  // Earth orbit
+  const hEarthR=0.45*sc;
+  ctx.beginPath();ctx.arc(midX2,cy,hEarthR,0,Math.PI*2);ctx.strokeStyle='rgba(79,195,247,0.15)';ctx.stroke();
+  const hEX=midX2+Math.cos(earthAngle)*hEarthR,hEY=cy+Math.sin(earthAngle)*hEarthR;
+  ctx.beginPath();ctx.arc(hEX,hEY,6*(W/800),0,Math.PI*2);ctx.fillStyle='#4fc3f7';ctx.fill();
+  ctx.fillStyle='#aaa';ctx.fillText('Tierra',hEX+8*(W/800),hEY-8*(H/340));
+  // Planet orbit
+  const hPR=pA*0.45*sc;
+  ctx.beginPath();ctx.arc(midX2,cy,hPR,0,Math.PI*2);ctx.strokeStyle='rgba(224,96,48,0.15)';ctx.stroke();
+  const hPA=compAngle*(pA<1?1.6:0.6);
+  const hPX=midX2+Math.cos(hPA)*hPR,hPY=cy+Math.sin(hPA)*hPR;
+  ctx.beginPath();ctx.arc(hPX,hPY,5*(W/800),0,Math.PI*2);ctx.fillStyle='#e06030';ctx.fill();
+  ctx.fillStyle='#aaa';ctx.fillText(document.getElementById('compPlanet').options[document.getElementById('compPlanet').selectedIndex].text,hPX+8*(W/800),hPY);
+
+  if(compPlaying)compAF=requestAnimationFrame(animComp);
+}
+function toggleComp(){compPlaying=!compPlaying;document.getElementById('compPlayBtn').textContent=compPlaying?'⏸ PAUSA':'▶ PLAY';document.getElementById('compPlayBtn').classList.toggle('on',compPlaying);if(compPlaying)animComp()}
+
+// ══════════════════════════════════════════════════════════
+//  SIM 3: ELLIPSE (Kepler 1st)
+// ══════════════════════════════════════════════════════════
+let ellipseAF,ellipseAngle=0,ellipseAnimating=false;
+function drawEllipse(){
+  const c=document.getElementById('ellipseCanvas');if(!c)return;
+  c.width=c.offsetWidth*devicePixelRatio||800;c.height=300*(c.width/800)||300;c.style.height='300px';
+  const ctx=c.getContext('2d'),W=c.width,H=c.height;
+  const e=parseFloat(document.getElementById('eccSlider').value);
+  document.getElementById('eccVal').textContent='e = '+e.toFixed(2);
+  const a=W*0.34,b=a*Math.sqrt(1-e*e),cx=W/2,cy=H/2;
+  const f=a*e; // focus offset
+  ctx.clearRect(0,0,W,H);
+  ctx.fillStyle='rgba(10,14,34,0.98)';ctx.fillRect(0,0,W,H);
+  // orbit
+  ctx.beginPath();ctx.ellipse(cx,cy,a,b,0,0,Math.PI*2);ctx.strokeStyle='rgba(79,195,247,0.5)';ctx.lineWidth=2;ctx.stroke();
+  // axes
+  ctx.setLineDash([4,8]);ctx.strokeStyle='rgba(255,255,255,0.12)';ctx.lineWidth=1;
+  ctx.beginPath();ctx.moveTo(cx-a-20,cy);ctx.lineTo(cx+a+20,cy);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(cx,cy-b-20);ctx.lineTo(cx,cy+b+20);ctx.stroke();
+  ctx.setLineDash([]);
+  // Sun at focus
+  const sunX=cx-f;
+  const sg=ctx.createRadialGradient(sunX,cy,0,sunX,cy,22);
+  sg.addColorStop(0,'rgba(255,220,80,1)');sg.addColorStop(1,'rgba(255,120,0,0)');
+  ctx.beginPath();ctx.arc(sunX,cy,22,0,Math.PI*2);ctx.fillStyle=sg;ctx.fill();
+  ctx.beginPath();ctx.arc(sunX,cy,9,0,Math.PI*2);ctx.fillStyle='#ffe070';ctx.fill();
+  // empty focus
+  ctx.beginPath();ctx.arc(cx+f,cy,4,0,Math.PI*2);ctx.strokeStyle='rgba(255,255,255,0.2)';ctx.lineWidth=1;ctx.stroke();
+  // planet
+  const r=a*(1-e*e)/(1+e*Math.cos(ellipseAngle));
+  const px=sunX+r*Math.cos(ellipseAngle),py=cy+r*Math.sin(ellipseAngle);
+  // radius vector
+  ctx.beginPath();ctx.moveTo(sunX,cy);ctx.lineTo(px,py);ctx.strokeStyle='rgba(245,200,66,0.5)';ctx.lineWidth=1.5;ctx.stroke();
+  ctx.beginPath();ctx.arc(px,py,7,0,Math.PI*2);ctx.fillStyle='#4fc3f7';ctx.fill();
+  // labels
+  ctx.font=`${11*(W/800)}px IBM Plex Mono,monospace`;ctx.fillStyle='rgba(200,210,230,0.7)';
+  // perihelio/afelio
+  ctx.fillStyle='#f5c842';ctx.fillText('Perihelio',cx-f-a-4,cy-16*(H/300));
+  ctx.fillText('Afelio',cx-f+a-18*(W/800),cy-16*(H/300));
+  // a, b
+  ctx.fillStyle='rgba(180,180,200,0.5)';
+  ctx.fillText('a',cx-4,cy+b+18*(H/300));
+  ctx.fillText('b',cx+a+8,cy+4);
+  ctx.fillText('e='+e.toFixed(2),20,22*(H/300));
+}
+function animateOrbit(){
+  if(ellipseAF)cancelAnimationFrame(ellipseAF);
+  ellipseAnimating=true;
+  function step(){
+    const e=parseFloat(document.getElementById('eccSlider').value);
+    const denom=Math.pow(1+e*Math.cos(ellipseAngle),2);
+    ellipseAngle+=0.025*(1-e*e)*(1-e*e)/denom*3;
+    if(ellipseAngle>Math.PI*2)ellipseAngle-=Math.PI*2;
+    drawEllipse();
+    if(ellipseAnimating)ellipseAF=requestAnimationFrame(step);
+  }
+  step();
+}
+
+// ══════════════════════════════════════════════════════════
+//  SIM 4: AREAS (Kepler 2nd)
+// ══════════════════════════════════════════════════════════
+let areasAF,areasPlaying=true,showAreas=false,areasAngle=0;
+const areasE=0.6,areasA=1;
+const areaSegments=[];
+let areaTimer=0;
+function initAreas(){
+  const c=document.getElementById('areasCanvas');if(!c)return;
+  c.width=c.offsetWidth*devicePixelRatio||800;c.height=300*(c.width/800)||300;c.style.height='300px';
+  if(areasAF)cancelAnimationFrame(areasAF);
+  areaSegments.length=0;areasAngle=0;
+  animAreas();
+}
+function animAreas(){
+  const c=document.getElementById('areasCanvas');if(!c)return;
+  const ctx=c.getContext('2d'),W=c.width,H=c.height;
+  const a=W*0.35,e=areasE,b=a*Math.sqrt(1-e*e),cx=W*0.52,cy=H/2,f=a*e;
+  const sunX=cx-f;
+  const denom=Math.pow(1+e*Math.cos(areasAngle),2);
+  const dA=0.018*(1-e*e)*(1-e*e)/denom*2;
+  areasAngle+=dA;
+  if(areasAngle>Math.PI*2)areasAngle-=Math.PI*2;
+  const r=a*(1-e*e)/(1+e*Math.cos(areasAngle));
+  const px=sunX+r*Math.cos(areasAngle),py=cy+r*Math.sin(areasAngle);
+
+  areaTimer+=dA;
+  if(showAreas){
+    if(areaSegments.length===0||areaTimer>0.5){
+      areaTimer=0;
+      areaSegments.push({start:areasAngle,col:['rgba(245,200,66,.35)','rgba(79,195,247,.35)','rgba(206,147,216,.35)','rgba(105,240,174,.35)'][areaSegments.length%4]});
+      if(areaSegments.length>8)areaSegments.shift();
+    }
+  }
+
+  ctx.clearRect(0,0,W,H);
+  ctx.fillStyle='rgba(10,14,34,0.98)';ctx.fillRect(0,0,W,H);
+  // orbit
+  ctx.beginPath();ctx.ellipse(cx,cy,a,b,0,0,Math.PI*2);ctx.strokeStyle='rgba(79,195,247,0.3)';ctx.lineWidth=1.5;ctx.stroke();
+  // Sun
+  const sg2=ctx.createRadialGradient(sunX,cy,0,sunX,cy,20);
+  sg2.addColorStop(0,'rgba(255,220,80,1)');sg2.addColorStop(1,'rgba(255,120,0,0)');
+  ctx.beginPath();ctx.arc(sunX,cy,20,0,Math.PI*2);ctx.fillStyle=sg2;ctx.fill();
+  ctx.beginPath();ctx.arc(sunX,cy,8,0,Math.PI*2);ctx.fillStyle='#ffe070';ctx.fill();
+
+  if(showAreas){
+    areaSegments.forEach(seg=>{
+      const arc=0.4;
+      ctx.beginPath();ctx.moveTo(sunX,cy);
+      for(let ang=seg.start;ang<seg.start+arc;ang+=0.02){
+        const rr=a*(1-e*e)/(1+e*Math.cos(ang));
+        ctx.lineTo(sunX+rr*Math.cos(ang),cy+rr*Math.sin(ang));
+      }
+      ctx.closePath();ctx.fillStyle=seg.col;ctx.fill();
+    });
+  }
+  // radius vector
+  ctx.beginPath();ctx.moveTo(sunX,cy);ctx.lineTo(px,py);ctx.strokeStyle='rgba(245,200,66,0.7)';ctx.lineWidth=1.5;ctx.stroke();
+  // planet
+  ctx.beginPath();ctx.arc(px,py,7,0,Math.PI*2);ctx.fillStyle='#4fc3f7';ctx.fill();
+  // speed indicator
+  const speed=dA/0.018;
+  ctx.font=`${11*(W/800)}px IBM Plex Mono,monospace`;
+  ctx.fillStyle='rgba(245,200,66,0.8)';
+  ctx.fillText(`v = ${(speed*100).toFixed(0)} u/s`,14,22*(H/300));
+  if(r<a*(1-e)+a*0.15)ctx.fillStyle='#69f0ae',ctx.fillText('← PERIHELIO (más rápido)',14,38*(H/300));
+  else if(r>a*(1+e)-a*0.15)ctx.fillStyle='#ef5350',ctx.fillText('← AFELIO (más lento)',14,38*(H/300));
+
+  if(areasPlaying)areasAF=requestAnimationFrame(animAreas);
+}
+function toggleAreas(){areasPlaying=!areasPlaying;document.getElementById('areasPlayBtn').textContent=areasPlaying?'⏸ PAUSA':'▶ PLAY';document.getElementById('areasPlayBtn').classList.toggle('on',areasPlaying);if(areasPlaying)animAreas()}
+function toggleShowAreas(){showAreas=!showAreas;document.getElementById('showAreasBtn').classList.toggle('on',showAreas)}
+
+// ══════════════════════════════════════════════════════════
+//  SIM 5: KEPLER T² vs a³ CHART
+// ══════════════════════════════════════════════════════════
+const keplerData=[
+  {name:'Mercurio',a:.387,T:.241},{name:'Venus',a:.723,T:.615},{name:'Tierra',a:1,T:1},
+  {name:'Marte',a:1.524,T:1.881},{name:'Júpiter',a:5.203,T:11.86},{name:'Saturno',a:9.537,T:29.46},
+  {name:'Urano',a:19.19,T:84.01},{name:'Neptuno',a:30.07,T:164.8}
+];
+let kepHover=-1;
+function drawKeplerChart(){
+  const c=document.getElementById('keplerChart');if(!c)return;
+  c.width=c.offsetWidth*devicePixelRatio||800;c.height=300*(c.width/800)||300;c.style.height='300px';
+  const ctx=c.getContext('2d'),W=c.width,H=c.height;
+  const pad={l:55*(W/800),r:30*(W/800),t:20*(H/300),b:45*(H/300)};
+  const cw=W-pad.l-pad.r,ch=H-pad.t-pad.b;
+  const maxA3=Math.pow(keplerData[7].a,3)*1.1,maxT2=Math.pow(keplerData[7].T,2)*1.1;
+  const toX=a3=>(a3/maxA3)*cw+pad.l,toY=t2=>(1-t2/maxT2)*ch+pad.t;
+  ctx.clearRect(0,0,W,H);
+  ctx.fillStyle='rgba(10,14,34,0.98)';ctx.fillRect(0,0,W,H);
+  // grid
+  for(let i=0;i<=5;i++){
+    const x=pad.l+i*cw/5,y=pad.t+i*ch/5;
+    ctx.beginPath();ctx.moveTo(x,pad.t);ctx.lineTo(x,pad.t+ch);ctx.strokeStyle='rgba(255,255,255,0.06)';ctx.lineWidth=1;ctx.stroke();
+    ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(pad.l+cw,y);ctx.stroke();
+  }
+  // axes
+  ctx.strokeStyle='rgba(255,255,255,0.3)';ctx.lineWidth=1.5;
+  ctx.beginPath();ctx.moveTo(pad.l,pad.t);ctx.lineTo(pad.l,pad.t+ch);ctx.lineTo(pad.l+cw,pad.t+ch);ctx.stroke();
+  // axis labels
+  ctx.font=`${11*(W/800)}px IBM Plex Mono,monospace`;ctx.fillStyle='rgba(200,210,230,0.7)';ctx.textAlign='center';
+  ctx.fillText('a³ (UA³)',pad.l+cw/2,H-8*(H/300));
+  ctx.save();ctx.translate(14*(W/800),pad.t+ch/2);ctx.rotate(-Math.PI/2);ctx.fillText('T² (años²)',0,0);ctx.restore();
+  // regression line
+  ctx.beginPath();ctx.moveTo(toX(0),toY(0));ctx.lineTo(toX(maxA3*.98),toY(maxA3*.98));
+  ctx.strokeStyle='rgba(245,200,66,0.3)';ctx.lineWidth=1.5;ctx.setLineDash([6,8]);ctx.stroke();ctx.setLineDash([]);
+  ctx.textAlign='right';ctx.fillStyle='rgba(245,200,66,0.5)';ctx.fillText('T² = a³',toX(maxA3*.96)-5,toY(maxA3*.96)-6);
+  // points
+  keplerData.forEach((p,i)=>{
+    const a3=Math.pow(p.a,3),t2=Math.pow(p.T,2);
+    const x=toX(a3),y=toY(t2);
+    const cols=['#b5b5b5','#e8c87a','#4fc3f7','#e06030','#c8a87a','#e8d8a0','#7ef8f0','#6080f8'];
+    ctx.beginPath();ctx.arc(x,y,kepHover===i?9:6,0,Math.PI*2);
+    ctx.fillStyle=cols[i];ctx.fill();
+    ctx.strokeStyle='rgba(255,255,255,0.3)';ctx.lineWidth=1;ctx.stroke();
+    if(kepHover===i){
+      ctx.font=`bold ${11*(W/800)}px IBM Plex Mono,monospace`;ctx.textAlign='center';
+      ctx.fillStyle='#fff';ctx.fillText(p.name,x,y-14*(H/300));
+      ctx.fillText(`a³=${a3.toFixed(1)} · T²=${t2.toFixed(1)}`,x,y-26*(H/300));
+    } else {
+      ctx.font=`${9*(W/800)}px IBM Plex Mono,monospace`;ctx.textAlign='left';
+      ctx.fillStyle='rgba(180,190,210,0.6)';ctx.fillText(p.name,x+8*(W/800),y+4*(H/300));
+    }
+  });
+  ctx.textAlign='left';
+}
+document.addEventListener('DOMContentLoaded',()=>{
+  const c=document.getElementById('keplerChart');
+  if(c)c.onmousemove=e=>{
+    const rect=c.getBoundingClientRect(),mx=(e.clientX-rect.left)*(c.width/rect.width),my=(e.clientY-rect.top)*(c.height/rect.height);
+    const maxA3=Math.pow(keplerData[7].a,3)*1.1,maxT2=Math.pow(keplerData[7].T,2)*1.1;
+    const W=c.width,H=c.height,pad={l:55*(W/800),r:30*(W/800),t:20*(H/300),b:45*(H/300)};
+    const cw=W-pad.l-pad.r,ch=H-pad.t-pad.b;
+    kepHover=-1;
+    keplerData.forEach((p,i)=>{
+      const x=(Math.pow(p.a,3)/maxA3)*cw+pad.l,y=(1-Math.pow(p.T,2)/maxT2)*ch+pad.t;
+      if(Math.hypot(mx-x,my-y)<14)kepHover=i;
+    });
+    drawKeplerChart();
+  };
+});
+
+// ══════════════════════════════════════════════════════════
+//  SIM 6: F vs r GRAVITY CHART
+// ══════════════════════════════════════════════════════════
+function updateGravChart(){
+  const c=document.getElementById('gravChart');if(!c)return;
+  c.width=c.offsetWidth*devicePixelRatio||800;c.height=300*(c.width/800)||300;c.style.height='300px';
+  const ctx=c.getContext('2d'),W=c.width,H=c.height;
+  const m1=parseFloat(document.getElementById('m1Slider').value);
+  const m2=parseFloat(document.getElementById('m2Slider').value);
+  document.getElementById('m1Val').textContent=m1+' m';document.getElementById('m2Val').textContent=m2+' m';
+  const pad={l:55*(W/800),r:20*(W/800),t:20*(H/300),b:45*(H/300)};
+  const cw=W-pad.l-pad.r,ch=H-pad.t-pad.b;
+  const G=6.674e-11,maxR=20,steps=200;
+  const FatR1=G*m1*m2/(1*1);
+  const toX=r=>(r/maxR)*cw+pad.l,toY=F=>pad.t+ch-(F/FatR1)*ch*0.85;
+  ctx.clearRect(0,0,W,H);
+  ctx.fillStyle='rgba(10,14,34,0.98)';ctx.fillRect(0,0,W,H);
+  // grid
+  for(let i=1;i<=5;i++){
+    const x=pad.l+i*cw/5,y=pad.t+i*ch/5;
+    ctx.beginPath();ctx.moveTo(x,pad.t);ctx.lineTo(x,pad.t+ch);ctx.strokeStyle='rgba(255,255,255,0.06)';ctx.lineWidth=1;ctx.stroke();
+    ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(pad.l+cw,y);ctx.stroke();
+  }
+  ctx.strokeStyle='rgba(255,255,255,0.25)';ctx.lineWidth=1.5;
+  ctx.beginPath();ctx.moveTo(pad.l,pad.t);ctx.lineTo(pad.l,pad.t+ch);ctx.lineTo(pad.l+cw,pad.t+ch);ctx.stroke();
+  // axes labels
+  ctx.font=`${11*(W/800)}px IBM Plex Mono,monospace`;ctx.fillStyle='rgba(200,210,230,0.7)';ctx.textAlign='center';
+  ctx.fillText('Distancia r',pad.l+cw/2,H-8*(H/300));
+  ctx.save();ctx.translate(14*(W/800),pad.t+ch/2);ctx.rotate(-Math.PI/2);ctx.fillText('Fuerza F = G·m₁·m₂/r²',0,0);ctx.restore();
+  // curve
+  ctx.beginPath();
+  let first=true;
+  for(let i=1;i<=steps;i++){
+    const r=0.5+i*(maxR-0.5)/steps;
+    const F=G*m1*m2/(r*r);
+    const x=toX(r),y=toY(F);
+    if(y<pad.t||y>pad.t+ch){first=true;continue}
+    if(first){ctx.moveTo(x,y);first=false}else ctx.lineTo(x,y);
+  }
+  ctx.strokeStyle='rgba(255,123,44,0.9)';ctx.lineWidth=2.5;ctx.stroke();
+  // r=1, r=2, r=3 markers
+  [1,2,4,8].forEach((r,i)=>{
+    const F=G*m1*m2/(r*r),x=toX(r),y=toY(F);
+    if(y>=pad.t&&y<=pad.t+ch){
+      ctx.beginPath();ctx.arc(x,y,5,0,Math.PI*2);ctx.fillStyle=['#f5c842','#4fc3f7','#ce93d8','#69f0ae'][i];ctx.fill();
+      ctx.font=`${10*(W/800)}px IBM Plex Mono,monospace`;ctx.textAlign='left';
+      ctx.fillStyle='rgba(200,210,230,0.8)';ctx.fillText(`r=${r}`,x+6,y-4);
+    }
+  });
+  // formula annotation
+  ctx.textAlign='right';ctx.font=`${13*(W/800)}px IBM Plex Mono,monospace`;ctx.fillStyle='rgba(255,123,44,0.7)';
+  ctx.fillText(`F ∝ 1/r²`,pad.l+cw-10,pad.t+20*(H/300));
+  ctx.textAlign='left';
+}
+
+// ══════════════════════════════════════════════════════════
+//  SIM 7: ORBIT SIMULATION (Newton)
+// ══════════════════════════════════════════════════════════
+let orbitAF,orbitPlaying=true;
+let centralPos,satellites=[];
+let centralM=5;
+function initOrbit(){
+  const c=document.getElementById('orbitCanvas');if(!c)return;
+  c.width=c.offsetWidth*devicePixelRatio||800;c.height=380*(c.width/800)||380;c.style.height='380px';
+  centralPos={x:c.width/2,y:c.height/2};
+  satellites=[];
+  addSatelliteAt(c.width/2+180*(c.width/800),c.height/2,0,2.2*(c.width/800));
+  addSatelliteAt(c.width/2-120*(c.width/800),c.height/2-80*(c.width/800),2.4*(c.width/800),-1.5*(c.width/800));
+  c.onclick=e=>{const rect=c.getBoundingClientRect();addSatelliteAt((e.clientX-rect.left)*(c.width/rect.width),(e.clientY-rect.top)*(c.height/rect.height),Math.random()*3-1.5,Math.random()*3-1.5)};
+  if(orbitAF)cancelAnimationFrame(orbitAF);
+  animOrbit();
+}
+function addSatelliteAt(x,y,vx,vy){
+  if(satellites.length>8)satellites.shift();
+  const cols=['#4fc3f7','#f5c842','#69f0ae','#ce93d8','#ff7b2c','#7ef8f0'];
+  satellites.push({x,y,vx,vy,trail:[],col:cols[satellites.length%6]});
+}
+function addRandomSatellite(){
+  const c=document.getElementById('orbitCanvas');if(!c)return;
+  const angle=Math.random()*Math.PI*2,r=(100+Math.random()*120)*(c.width/800);
+  const x=c.width/2+Math.cos(angle)*r,y=c.height/2+Math.sin(angle)*r;
+  const v=1.8*(c.width/800)*(1+Math.random()*0.5);
+  addSatelliteAt(x,y,-Math.sin(angle)*v,Math.cos(angle)*v);
+}
+function updateCentralMass(){centralM=parseFloat(document.getElementById('centralMass').value);document.getElementById('centralMassVal').textContent=centralM+'×'}
+function resetOrbit(){initOrbit()}
+function toggleOrbit(){orbitPlaying=!orbitPlaying;document.getElementById('orbitPlayBtn').textContent=orbitPlaying?'⏸ PAUSA':'▶ PLAY';document.getElementById('orbitPlayBtn').classList.toggle('on',orbitPlaying);if(orbitPlaying)animOrbit()}
+function animOrbit(){
+  const c=document.getElementById('orbitCanvas');if(!c)return;
+  const ctx=c.getContext('2d'),W=c.width,H=c.height;
+  const G=800*centralM;
+  ctx.fillStyle='rgba(3,5,15,0.18)';ctx.fillRect(0,0,W,H);
+  // Central star
+  const sg=ctx.createRadialGradient(W/2,H/2,0,W/2,H/2,35*(W/800));
+  sg.addColorStop(0,'rgba(255,240,120,1)');sg.addColorStop(.5,'rgba(255,140,30,.7)');sg.addColorStop(1,'rgba(255,80,0,0)');
+  ctx.beginPath();ctx.arc(W/2,H/2,35*(W/800),0,Math.PI*2);ctx.fillStyle=sg;ctx.fill();
+  ctx.beginPath();ctx.arc(W/2,H/2,13*(W/800),0,Math.PI*2);ctx.fillStyle='#fff8e0';ctx.fill();
+  ctx.font=`${10*(W/800)}px IBM Plex Mono,monospace`;ctx.fillStyle='rgba(255,230,100,0.6)';ctx.fillText('M='+centralM+'×',W/2+16*(W/800),H/2+4*(H/380));
+
+  satellites.forEach((s,i)=>{
+    const dx=W/2-s.x,dy=H/2-s.y,r2=dx*dx+dy*dy,r=Math.sqrt(r2);
+    if(r>18*(W/800)){const F=G/r2;s.vx+=F*dx/r*0.016;s.vy+=F*dy/r*0.016}
+    s.x+=s.vx;s.y+=s.vy;
+    // bounce at edge
+    if(s.x<0||s.x>W)s.vx*=-0.9;if(s.y<0||s.y>H)s.vy*=-0.9;
+    s.trail.push({x:s.x,y:s.y});if(s.trail.length>120)s.trail.shift();
+    // trail
+    ctx.beginPath();
+    s.trail.forEach((pt,j)=>{if(j===0)ctx.moveTo(pt.x,pt.y);else ctx.lineTo(pt.x,pt.y)});
+    ctx.strokeStyle=s.col+'66';ctx.lineWidth=1.5;ctx.stroke();
+    // planet
+    ctx.beginPath();ctx.arc(s.x,s.y,5*(W/800),0,Math.PI*2);ctx.fillStyle=s.col;ctx.fill();
+  });
+  if(orbitPlaying)orbitAF=requestAnimationFrame(animOrbit);
+}
+
+// ══════════════════════════════════════════════════════════
+//  SIM 8: GRAVITATIONAL FIELD
+// ══════════════════════════════════════════════════════════
+let fieldMode='lines',fieldDragging=false,fieldStar={x:.5,y:.5};
+function drawField(){
+  const c=document.getElementById('fieldCanvas');if(!c)return;
+  c.width=c.offsetWidth*devicePixelRatio||800;c.height=340*(c.width/800)||340;c.style.height='340px';
+  const ctx=c.getContext('2d'),W=c.width,H=c.height;
+  const M=parseFloat(document.getElementById('fieldMass').value);
+  const sx=fieldStar.x*W,sy=fieldStar.y*H;
+  ctx.clearRect(0,0,W,H);
+  ctx.fillStyle='rgba(8,13,31,1)';ctx.fillRect(0,0,W,H);
+
+  if(fieldMode==='lines'){
+    const nLines=24;
+    for(let i=0;i<nLines;i++){
+      const angle=i/nLines*Math.PI*2;
+      let x=sx+20*Math.cos(angle),y=sy+20*Math.sin(angle);
+      ctx.beginPath();ctx.moveTo(x,y);
+      for(let s=0;s<80;s++){
+        const dx=sx-x,dy=sy-y,r=Math.sqrt(dx*dx+dy*dy);
+        if(r<12||r>Math.max(W,H))break;
+        const step=5;x+=step*dx/r;y+=step*dy/r;
+        ctx.lineTo(x,y);
+      }
+      const grad=ctx.createLinearGradient(sx+20*Math.cos(angle),sy+20*Math.sin(angle),sx,sy);
+      grad.addColorStop(0,`rgba(79,195,247,0)`);grad.addColorStop(.3,`rgba(79,195,247,.5)`);grad.addColorStop(1,`rgba(79,195,247,0.1)`);
+      ctx.strokeStyle=grad;ctx.lineWidth=1.2;ctx.stroke();
+      // arrowhead near star
+      const ax=sx+35*Math.cos(angle),ay=sy+35*Math.sin(angle);
+      ctx.beginPath();ctx.moveTo(ax+6*Math.cos(angle+2.7),ay+6*Math.sin(angle+2.7));ctx.lineTo(ax,ay);ctx.lineTo(ax+6*Math.cos(angle-2.7),ay+6*Math.sin(angle-2.7));
+      ctx.strokeStyle='rgba(79,195,247,0.4)';ctx.lineWidth=1;ctx.stroke();
+    }
+  } else {
+    // heatmap
+    const imgData=ctx.createImageData(W,H);
+    const maxF=M*5000/(20*20);
+    for(let py=0;py<H;py+=2)for(let px=0;px<W;px+=2){
+      const dx=sx-px,dy=sy-py,r2=dx*dx+dy*dy,r=Math.sqrt(r2);
+      if(r<15)continue;
+      const F=M*5000/r2/maxF;
+      const t=Math.min(F,1);
+      const [r2c,g,b]=[t<.5?0:Math.round((t-.5)*2*255),Math.round((1-Math.abs(t-.5)*2)*255),t>.5?0:Math.round((.5-t)*2*255)];
+      for(let oy=0;oy<2;oy++)for(let ox=0;ox<2;ox++){const idx=((py+oy)*W+(px+ox))*4;imgData.data[idx]=r2c;imgData.data[idx+1]=g;imgData.data[idx+2]=b;imgData.data[idx+3]=180}
+    }
+    ctx.putImageData(imgData,0,0);
+    ctx.font=`${10*(W/800)}px IBM Plex Mono,monospace`;ctx.fillStyle='rgba(200,210,230,.6)';
+    ctx.fillText('INTENSIDAD: azul=débil, rojo=fuerte',10,H-12*(H/340));
+  }
+  // Star
+  const sgg=ctx.createRadialGradient(sx,sy,0,sx,sy,30*(W/800));
+  sgg.addColorStop(0,'rgba(255,230,100,1)');sgg.addColorStop(1,'rgba(255,100,0,0)');
+  ctx.beginPath();ctx.arc(sx,sy,30*(W/800),0,Math.PI*2);ctx.fillStyle=sgg;ctx.fill();
+  ctx.beginPath();ctx.arc(sx,sy,10*(W/800),0,Math.PI*2);ctx.fillStyle='#fff8e0';ctx.fill();
+  ctx.font=`${10*(W/800)}px IBM Plex Mono,monospace`;ctx.fillStyle='rgba(255,230,100,.7)';
+  ctx.fillText('M',sx+14*(W/800),sy+4*(H/340));
+  // g label
+  ctx.fillStyle='rgba(79,195,247,.6)';ctx.fillText(`g = GM/r²`,14*(W/800),20*(H/340));
+}
+function toggleFieldMode(){fieldMode=fieldMode==='lines'?'heat':'lines';document.getElementById('fieldModeLabel').textContent=fieldMode==='lines'?'LÍNEAS':'CALOR';drawField()}
+document.addEventListener('DOMContentLoaded',()=>{
+  const c=document.getElementById('fieldCanvas');if(!c)return;
+  c.onmousedown=e=>{fieldDragging=true};
+  c.onmousemove=e=>{if(!fieldDragging)return;const rect=c.getBoundingClientRect();fieldStar.x=(e.clientX-rect.left)/rect.width;fieldStar.y=(e.clientY-rect.top)/rect.height;drawField()};
+  c.onmouseup=()=>fieldDragging=false;
+});
+
+// ══════════════════════════════════════════════════════════
+//  SIM 9: UNIVERSE EXPANSION
+// ══════════════════════════════════════════════════════════
+let expAF,expPlaying=true,galaxies=[],hubbleV=1;
+function resetExpansion(){
+  galaxies=[];
+  for(let i=0;i<28;i++){
+    const angle=Math.random()*Math.PI*2,d=20+Math.random()*130;
+    const c=document.getElementById('expansionCanvas');
+    if(!c)return;
+    const W=c.width,H=c.height;
+    galaxies.push({
+      x0:W/2+Math.cos(angle)*d*(W/800),y0:H/2+Math.sin(angle)*d*(H/380),
+      dx:Math.cos(angle)*d*0.0006,dy:Math.sin(angle)*d*0.0006,
+      col:`hsl(${Math.random()*60+200},60%,70%)`,
+      size:2+Math.random()*3
+    });
+  }
+}
+function initExpansion(){
+  const c=document.getElementById('expansionCanvas');if(!c)return;
+  c.width=c.offsetWidth*devicePixelRatio||800;c.height=360*(c.width/800)||360;c.style.height='360px';
+  resetExpansion();
+  if(expAF)cancelAnimationFrame(expAF);
+  animExpansion();
+}
+function updateHubble(){hubbleV=parseFloat(document.getElementById('hubbleSlider').value);document.getElementById('hubbleVal').textContent='H = '+hubbleV.toFixed(1)+'×'}
+function animExpansion(){
+  const c=document.getElementById('expansionCanvas');if(!c)return;
+  const ctx=c.getContext('2d'),W=c.width,H=c.height,cx=W/2,cy=H/2;
+  ctx.fillStyle='rgba(5,8,20,0.15)';ctx.fillRect(0,0,W,H);
+  galaxies.forEach(g=>{
+    g.x0+=g.dx*hubbleV;g.y0+=g.dy*hubbleV;
+    // wrap
+    if(g.x0<-50)g.x0=W+50;if(g.x0>W+50)g.x0=-50;
+    if(g.y0<-50)g.y0=H+50;if(g.y0>H+50)g.y0=-50;
+    const dx=g.x0-cx,dy=g.y0-cy,d=Math.sqrt(dx*dx+dy*dy);
+    // velocity arrow
+    const vlen=Math.min(d*hubbleV*0.12,40*(W/800));
+    ctx.beginPath();ctx.moveTo(g.x0,g.y0);ctx.lineTo(g.x0+dx/d*vlen,g.y0+dy/d*vlen);
+    ctx.strokeStyle=g.col+'88';ctx.lineWidth=1;ctx.stroke();
+    // arrowhead
+    const ax=g.x0+dx/d*vlen,ay=g.y0+dy/d*vlen,an=Math.atan2(dy,dx);
+    ctx.beginPath();ctx.moveTo(ax+5*Math.cos(an+2.7),ay+5*Math.sin(an+2.7));ctx.lineTo(ax,ay);ctx.lineTo(ax+5*Math.cos(an-2.7),ay+5*Math.sin(an-2.7));
+    ctx.strokeStyle=g.col+'aa';ctx.stroke();
+    // galaxy (spiral sketch)
+    ctx.save();ctx.translate(g.x0,g.y0);ctx.rotate(Date.now()*0.00005);
+    ctx.beginPath();for(let a=0;a<Math.PI*4;a+=0.2){const r=a*g.size*.6;ctx.lineTo(r*Math.cos(a),r*Math.sin(a))}
+    ctx.strokeStyle=g.col+'99';ctx.lineWidth=1;ctx.stroke();
+    ctx.beginPath();for(let a=Math.PI;a<Math.PI*5;a+=0.2){const r=a*g.size*.6;ctx.lineTo(r*Math.cos(a),r*Math.sin(a))}
+    ctx.stroke();ctx.restore();
+    // nucleus
+    ctx.beginPath();ctx.arc(g.x0,g.y0,g.size,0,Math.PI*2);ctx.fillStyle=g.col;ctx.fill();
+  });
+  // Observer at center
+  ctx.beginPath();ctx.arc(cx,cy,7*(W/800),0,Math.PI*2);ctx.fillStyle='#4fc3f7';ctx.fill();
+  ctx.font=`${10*(W/800)}px IBM Plex Mono,monospace`;ctx.fillStyle='rgba(79,195,247,.7)';ctx.fillText('Tú (observador)',cx+10*(W/800),cy+4*(H/360));
+  if(expPlaying)expAF=requestAnimationFrame(animExpansion);
+}
+function toggleExpansion(){expPlaying=!expPlaying;document.getElementById('expPlayBtn').textContent=expPlaying?'⏸ PAUSA':'▶ PLAY';document.getElementById('expPlayBtn').classList.toggle('on',expPlaying);if(expPlaying)animExpansion()}
+
+// ══════════════════════════════════════════════════════════
+//  SIM 10: SPECTRUM REDSHIFT
+// ══════════════════════════════════════════════════════════
+function updateSpectrum(){
+  const c=document.getElementById('specCanvas');if(!c)return;
+  c.width=c.offsetWidth*devicePixelRatio||800;c.height=220*(c.width/800)||220;c.style.height='220px';
+  const ctx=c.getContext('2d'),W=c.width,H=c.height;
+  const v=parseFloat(document.getElementById('dopplerSlider').value);
+  document.getElementById('dopplerVal').textContent='v = '+(v>=0?'+':'')+v.toFixed(2)+'c';
+  ctx.clearRect(0,0,W,H);
+  ctx.fillStyle='rgba(8,13,31,1)';ctx.fillRect(0,0,W,H);
+  const specH=70*(H/220),pad=50*(W/800);
+  const drawSpec=(y,label,shift)=>{
+    ctx.font=`${11*(W/800)}px IBM Plex Mono,monospace`;ctx.fillStyle='rgba(200,210,230,.7)';ctx.fillText(label,8,y+specH/2+4*(H/220));
+    const sx=pad,sw=W-pad*2;
+    // rainbow
+    for(let px=sx;px<sx+sw;px++){
+      const wl=380+(px-sx)/(sw)*400;
+      const [r,g,b]=wlToRGB(wl);
+      ctx.fillStyle=`rgb(${r},${g},${b})`;
+      ctx.fillRect(px,y,1,specH);
+    }
+    // absorption lines (H spectrum)
+    const lines=[410.2,434.0,486.1,656.3];
+    lines.forEach(wl=>{
+      const shifted=wl*(1+shift);
+      const px=sx+(shifted-380)/400*sw;
+      if(px<sx||px>sx+sw)return;
+      ctx.fillStyle='rgba(0,0,0,0.85)';ctx.fillRect(px-1.5,y,3,specH);
+      ctx.strokeStyle='rgba(255,255,255,0.3)';ctx.lineWidth=1;
+      ctx.beginPath();ctx.moveTo(px,y);ctx.lineTo(px,y+specH);ctx.stroke();
+    });
+    ctx.strokeStyle='rgba(255,255,255,0.2)';ctx.lineWidth=1;ctx.strokeRect(sx,y,sw,specH);
+  };
+  drawSpec(14*(H/220),'REFERENCIA (laboratorio)',0);
+  drawSpec(110*(H/220),v>=0?'RECESIÓN (redshift)':'APROXIMACIÓN (blueshift)',v);
+  // annotation
+  ctx.font=`${11*(W/800)}px IBM Plex Mono,monospace`;
+  if(Math.abs(v)<0.02){ctx.fillStyle='rgba(200,210,230,.5)';ctx.fillText('Sin desplazamiento',pad,H-12*(H/220))}
+  else if(v>0){ctx.fillStyle='rgba(239,83,80,.8)';ctx.fillText(`z ≈ ${v.toFixed(2)} → la fuente se ALEJA (redshift)`,pad,H-12*(H/220))}
+  else{ctx.fillStyle='rgba(79,195,247,.8)';ctx.fillText(`z ≈ ${v.toFixed(2)} → la fuente se ACERCA (blueshift)`,pad,H-12*(H/220))}
+}
+function wlToRGB(wl){
+  let r=0,g=0,b=0;
+  if(wl>=380&&wl<440){r=(440-wl)/60;b=1}
+  else if(wl<490){r=0;g=(wl-440)/50;b=1}
+  else if(wl<510){g=1;b=(510-wl)/20}
+  else if(wl<580){r=(wl-510)/70;g=1;b=0}
+  else if(wl<645){r=1;g=(645-wl)/65;b=0}
+  else if(wl<=780){r=1;g=0;b=0}
+  const f=wl<420?(0.3+0.7*(wl-380)/40):wl>700?(0.3+0.7*(780-wl)/80):1;
+  return [Math.round(r*f*255),Math.round(g*f*255),Math.round(b*f*255)];
+}
+
+// ══════════════════════════════════════════════════════════
+//  SIM 11: CMB MAP
+// ══════════════════════════════════════════════════════════
+function generateCMB(){
+  const c=document.getElementById('cmbCanvas');if(!c)return;
+  c.width=c.offsetWidth*devicePixelRatio||800;c.height=200*(c.width/800)||200;c.style.height='200px';
+  const ctx=c.getContext('2d'),W=c.width,H=c.height;
+  const imgData=ctx.createImageData(W,H);
+  // Simple multi-scale noise for CMB-like appearance
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+    let v=0;
+    const scales=[3,7,15,31];const amps=[.5,.3,.15,.05];
+    scales.forEach((s,i)=>{
+      v+=amps[i]*(Math.sin(x/W*Math.PI*s+Math.random()*0.3)*Math.cos(y/H*Math.PI*s+Math.random()*0.3));
+    });
+    v=v/0.6;
+    const t=(v+1)/2;
+    let r,g,b;
+    if(t<0.5){r=0;g=Math.round(t*2*255);b=Math.round((1-t*2)*255+t*2*100)}
+    else{r=Math.round((t-.5)*2*255);g=Math.round((1-(t-.5)*2)*200);b=0}
+    const idx=(y*W+x)*4;imgData.data[idx]=r;imgData.data[idx+1]=g;imgData.data[idx+2]=b;imgData.data[idx+3]=255;
+  }
+  ctx.putImageData(imgData,0,0);
+  // label
+  ctx.font=`${11*(W/800)}px IBM Plex Mono,monospace`;
+  ctx.fillStyle='rgba(255,255,255,.5)';ctx.fillText('T = 2.725 K ± 0.0002 K (fluctuaciones ×1000 amplificadas)',10*(W/800),H-10*(H/200));
+  // colorbar
+  for(let i=0;i<200*(W/800);i++){
+    const t=i/(200*(W/800));let r,g,b;
+    if(t<0.5){r=0;g=Math.round(t*2*255);b=Math.round((1-t*2)*255+t*2*100)}else{r=Math.round((t-.5)*2*255);g=Math.round((1-(t-.5)*2)*200);b=0}
+    ctx.fillStyle=`rgb(${r},${g},${b})`;ctx.fillRect(W-220*(W/800)+i,10*(H/200),1,12*(H/200));
+  }
+  ctx.fillStyle='rgba(255,255,255,.5)';ctx.font=`${9*(W/800)}px IBM Plex Mono,monospace`;
+  ctx.fillText('frío',W-224*(W/800),24*(H/200));ctx.fillText('caliente',W-20*(W/800),24*(H/200));
+}
+
+// ══════════════════════════════════════════════════════════
+//  SIM 12: GALAXY
+// ══════════════════════════════════════════════════════════
+let galAF,galPlaying=true,galStars=[],galAngle=0,showDMHalo=false;
+function resetGalaxy(){
+  galStars=[];galAngle=0;
+  const c=document.getElementById('galaxyCanvas');if(!c)return;
+  const W=c.width,H=c.height,nArms=parseInt(document.getElementById('armSlider').value);
+  document.getElementById('armVal').textContent=nArms;
+  const N=700;
+  for(let i=0;i<N;i++){
+    const arm=Math.floor(Math.random()*nArms);
+    const d=5+Math.pow(Math.random(),0.6)*(Math.min(W,H)*0.42);
+    const spread=(Math.random()-.5)*0.55;
+    const angle=arm*(Math.PI*2/nArms)+d*0.018+spread;
+    const noise=(Math.random()-.5)*7;
+    galStars.push({x:W/2+Math.cos(angle)*d+noise,y:H/2+Math.sin(angle)*d*0.52+noise,d,angle,arm,brightness:.4+Math.random()*.6,size:.5+Math.random()*1.8,col:`hsl(${210+Math.random()*40},${50+Math.random()*30}%,${60+Math.random()*35}%)`});
+  }
+  for(let i=0;i<90;i++){
+    const r=Math.random()*26,a=Math.random()*Math.PI*2;
+    galStars.push({x:W/2+r*Math.cos(a),y:H/2+r*Math.sin(a)*0.52,d:r,angle:a,arm:-1,brightness:.8+Math.random()*.2,size:.5+Math.random()*1.5,col:`hsl(${40+Math.random()*20},90%,85%)`});
+  }
+}
+function initGalaxy(){
+  const c=document.getElementById('galaxyCanvas');if(!c)return;
+  c.width=c.offsetWidth*devicePixelRatio||800;c.height=400*(c.width/800)||400;c.style.height='400px';
+  resetGalaxy();
+  if(galAF)cancelAnimationFrame(galAF);
+  animGalaxy();
+}
+function animGalaxy(){
+  const c=document.getElementById('galaxyCanvas');if(!c)return;
+  const ctx=c.getContext('2d'),W=c.width,H=c.height;
+  galAngle+=0.0006;
+  ctx.fillStyle='rgba(3,5,15,0.22)';ctx.fillRect(0,0,W,H);
+
+  // DM Halo
+  if(showDMHalo){
+    const haloR=Math.min(W,H)*0.46;
+    const hg=ctx.createRadialGradient(W/2,H/2,haloR*0.3,W/2,H/2,haloR);
+    hg.addColorStop(0,'rgba(120,80,255,0.0)');
+    hg.addColorStop(0.5,'rgba(100,60,255,0.06)');
+    hg.addColorStop(0.8,'rgba(80,40,220,0.12)');
+    hg.addColorStop(1,'rgba(60,20,180,0.04)');
+    ctx.beginPath();ctx.ellipse(W/2,H/2,haloR,haloR*0.85,0,0,Math.PI*2);ctx.fillStyle=hg;ctx.fill();
+    // halo edge ring
+    ctx.beginPath();ctx.ellipse(W/2,H/2,haloR,haloR*0.85,0,0,Math.PI*2);
+    ctx.strokeStyle='rgba(140,90,255,0.22)';ctx.lineWidth=1.5;ctx.setLineDash([4,10]);ctx.stroke();ctx.setLineDash([]);
+    // label
+    ctx.font=`${11*(W/800)}px IBM Plex Mono,monospace`;ctx.fillStyle='rgba(160,110,255,0.7)';
+    ctx.fillText('HALO DE MATERIA OSCURA (~27% del universo)',W/2-160*(W/800),H/2-haloR*0.87+16*(H/400));
+  }
+
+  galStars.forEach(s=>{
+    const omega=galAngle/(0.3+s.d*0.006);
+    const nx=W/2+Math.cos(s.angle+omega)*s.d,ny=H/2+Math.sin(s.angle+omega)*s.d*0.52;
+    ctx.beginPath();ctx.arc(nx,ny,s.size,0,Math.PI*2);
+    ctx.fillStyle=s.col;ctx.globalAlpha=s.brightness;ctx.fill();ctx.globalAlpha=1;
+  });
+  // Core glow
+  const cg=ctx.createRadialGradient(W/2,H/2,0,W/2,H/2,48*(W/800));
+  cg.addColorStop(0,'rgba(255,240,180,.75)');cg.addColorStop(.5,'rgba(200,160,80,.3)');cg.addColorStop(1,'rgba(100,80,40,0)');
+  ctx.beginPath();ctx.arc(W/2,H/2,48*(W/800),0,Math.PI*2);ctx.fillStyle=cg;ctx.fill();
+  ctx.font=`${10*(W/800)}px IBM Plex Mono,monospace`;ctx.fillStyle='rgba(200,210,230,.4)';
+  ctx.fillText('Rotación diferencial — La materia oscura explica que las estrellas externas sean tan rápidas',10*(W/800),H-10*(H/400));
+  if(galPlaying)galAF=requestAnimationFrame(animGalaxy);
+}
+function toggleGalaxy(){galPlaying=!galPlaying;document.getElementById('galPlayBtn').textContent=galPlaying?'⏸ PAUSA':'▶ PLAY';document.getElementById('galPlayBtn').classList.toggle('on',galPlaying);if(galPlaying)animGalaxy()}
+function toggleDMHalo(){showDMHalo=!showDMHalo;document.getElementById('dmHaloBtn').classList.toggle('on',showDMHalo)}
+
+// ── ROTATION CURVE SIM ──────────────────────────────────
+let showDMC=true,showVisC=true,showObsC=true,rotHoverX=-1;
+function drawRotCurve(){
+  const c=document.getElementById('rotCurveCanvas');if(!c)return;
+  c.width=c.offsetWidth*devicePixelRatio||800;c.height=300*(c.width/800)||300;c.style.height='300px';
+  const ctx=c.getContext('2d'),W=c.width,H=c.height;
+  const pad={l:60*(W/800),r:24*(W/800),t:22*(H/300),b:48*(H/300)};
+  const cw=W-pad.l-pad.r,ch=H-pad.t-pad.b;
+  const maxR=15,maxV=280; // km/s
+  const toX=r=>pad.l+(r/maxR)*cw;
+  const toY=v=>pad.t+ch-(v/maxV)*ch;
+
+  ctx.clearRect(0,0,W,H);ctx.fillStyle='rgba(8,13,31,1)';ctx.fillRect(0,0,W,H);
+
+  // grid
+  for(let i=0;i<=5;i++){
+    const x=pad.l+i*cw/5,y=pad.t+i*ch/5;
+    ctx.beginPath();ctx.moveTo(x,pad.t);ctx.lineTo(x,pad.t+ch);ctx.strokeStyle='rgba(255,255,255,.05)';ctx.lineWidth=1;ctx.stroke();
+    ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(pad.l+cw,y);ctx.stroke();
+  }
+  // axes
+  ctx.strokeStyle='rgba(255,255,255,.28)';ctx.lineWidth=1.5;
+  ctx.beginPath();ctx.moveTo(pad.l,pad.t);ctx.lineTo(pad.l,pad.t+ch);ctx.lineTo(pad.l+cw,pad.t+ch);ctx.stroke();
+  // axis ticks & labels
+  ctx.font=`${10*(W/800)}px IBM Plex Mono,monospace`;ctx.fillStyle='rgba(180,190,210,.5)';ctx.textAlign='center';
+  for(let i=0;i<=5;i++){
+    const r=i*maxR/5;ctx.fillText(r+'',toX(r),pad.t+ch+16*(H/300));
+  }
+  ctx.textAlign='right';
+  [0,100,200].forEach(v=>{ctx.fillText(v,pad.l-6,toY(v)+4)});
+  ctx.textAlign='center';
+  ctx.fillText('Distancia al centro (kpc)',pad.l+cw/2,H-8*(H/300));
+  ctx.save();ctx.translate(14*(W/800),pad.t+ch/2);ctx.rotate(-Math.PI/2);ctx.fillText('Velocidad orbital (km/s)',0,0);ctx.restore();
+
+  const steps=200;
+
+  // Keplerian (visible matter only): v ~ 1/sqrt(r) after bulge
+  if(showVisC){
+    ctx.beginPath();
+    for(let i=1;i<=steps;i++){
+      const r=0.3+i*(maxR-0.3)/steps;
+      const vBulge=220*Math.sqrt(r<2?r/2:1)*(r<2?1:Math.exp(-(r-2)*0.12));
+      const vDisk=160*(r/5)*Math.exp(-(r/5));
+      const vKep=Math.sqrt(vBulge*vBulge+vDisk*vDisk);
+      const x=toX(r),y=toY(vKep);
+      if(i===1)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+    }
+    ctx.strokeStyle='rgba(245,200,66,0.7)';ctx.lineWidth=2;ctx.setLineDash([7,5]);ctx.stroke();ctx.setLineDash([]);
+  }
+
+  // Dark matter contribution: v_DM ~ sqrt(r) (NFW halo approximation flattens curve)
+  if(showDMC){
+    ctx.beginPath();
+    for(let i=1;i<=steps;i++){
+      const r=0.3+i*(maxR-0.3)/steps;
+      const vDM=85*Math.sqrt(r/(r+1.5));
+      const x=toX(r),y=toY(vDM);
+      if(i===1)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+    }
+    ctx.strokeStyle='rgba(140,80,255,0.65)';ctx.lineWidth=2;ctx.setLineDash([4,7]);ctx.stroke();ctx.setLineDash([]);
+  }
+
+  // Total observed (flat curve)
+  if(showObsC){
+    ctx.beginPath();
+    for(let i=1;i<=steps;i++){
+      const r=0.3+i*(maxR-0.3)/steps;
+      const vBulge=220*Math.sqrt(r<2?r/2:1)*(r<2?1:Math.exp(-(r-2)*0.12));
+      const vDisk=160*(r/5)*Math.exp(-(r/5));
+      const vDM=85*Math.sqrt(r/(r+1.5));
+      const vTot=Math.sqrt(vBulge*vBulge+vDisk*vDisk+vDM*vDM);
+      const x=toX(r),y=toY(vTot);
+      if(i===1)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+    }
+    ctx.strokeStyle='rgba(105,240,174,0.9)';ctx.lineWidth=2.5;ctx.stroke();
+    // "flat" annotation
+    const rFlat=10,y1=toY(220),y2=toY(210);
+    ctx.font=`${11*(W/800)}px IBM Plex Mono,monospace`;ctx.fillStyle='rgba(105,240,174,.8)';
+    ctx.textAlign='left';ctx.fillText('← Curva plana observada',toX(rFlat)+8,y2-2);
+  }
+
+  // Legend
+  const lx=pad.l+16*(W/800),ly=pad.t+16*(H/300);
+  const legendItems=[
+    {col:'rgba(245,200,66,0.8)',dash:true,label:'Solo materia visible (Kepler)',show:showVisC},
+    {col:'rgba(140,80,255,0.75)',dash:true,label:'Halo de materia oscura',show:showDMC},
+    {col:'rgba(105,240,174,0.9)',dash:false,label:'Curva total observada',show:showObsC},
+  ];
+  legendItems.forEach((item,i)=>{
+    if(!item.show)return;
+    const y=ly+i*18*(H/300);
+    ctx.beginPath();ctx.moveTo(lx,y);ctx.lineTo(lx+28*(W/800),y);
+    ctx.strokeStyle=item.col;ctx.lineWidth=2;
+    if(item.dash)ctx.setLineDash([5,4]);else ctx.setLineDash([]);
+    ctx.stroke();ctx.setLineDash([]);
+    ctx.font=`${10*(W/800)}px IBM Plex Mono,monospace`;ctx.fillStyle='rgba(200,210,230,.7)';
+    ctx.textAlign='left';ctx.fillText(item.label,lx+34*(W/800),y+4*(H/300));
+  });
+  ctx.textAlign='left';
+
+  // hover
+  if(rotHoverX>0){
+    const r=((rotHoverX-pad.l)/cw)*maxR;
+    if(r>0&&r<maxR){
+      ctx.beginPath();ctx.moveTo(rotHoverX,pad.t);ctx.lineTo(rotHoverX,pad.t+ch);
+      ctx.strokeStyle='rgba(255,255,255,0.15)';ctx.lineWidth=1;ctx.stroke();
+      const vBulge=220*Math.sqrt(r<2?r/2:1)*(r<2?1:Math.exp(-(r-2)*0.12));
+      const vDisk=160*(r/5)*Math.exp(-(r/5));
+      const vDM=85*Math.sqrt(r/(r+1.5));
+      const vKep=Math.sqrt(vBulge*vBulge+vDisk*vDisk);
+      const vTot=Math.sqrt(vKep*vKep+vDM*vDM);
+      const tx=rotHoverX+10*(W/800),ty=pad.t+30*(H/300);
+      ctx.fillStyle='rgba(20,28,55,0.9)';ctx.fillRect(tx-4,ty-14*(H/300),160*(W/800),60*(H/300));
+      ctx.strokeStyle='rgba(79,195,247,0.3)';ctx.lineWidth=1;ctx.strokeRect(tx-4,ty-14*(H/300),160*(W/800),60*(H/300));
+      ctx.font=`${10*(W/800)}px IBM Plex Mono,monospace`;ctx.fillStyle='rgba(245,200,66,0.9)';ctx.fillText(`r = ${r.toFixed(1)} kpc`,tx,ty);
+      ctx.fillStyle='rgba(245,200,66,.7)';ctx.fillText(`v_visible = ${vKep.toFixed(0)} km/s`,tx,ty+14*(H/300));
+      ctx.fillStyle='rgba(140,80,255,.8)';ctx.fillText(`v_DM = ${vDM.toFixed(0)} km/s`,tx,ty+26*(H/300));
+      ctx.fillStyle='rgba(105,240,174,.9)';ctx.fillText(`v_total = ${vTot.toFixed(0)} km/s`,tx,ty+38*(H/300));
+    }
+  }
+}
+function toggleDMCurve(){showDMC=!showDMC;document.getElementById('showDMCurveBtn').textContent='MATERIA OSCURA: '+(showDMC?'ON':'OFF');document.getElementById('showDMCurveBtn').classList.toggle('on',showDMC);drawRotCurve()}
+function toggleVisCurve(){showVisC=!showVisC;document.getElementById('showVisCurveBtn').textContent='MATERIA VISIBLE: '+(showVisC?'ON':'OFF');document.getElementById('showVisCurveBtn').classList.toggle('on',showVisC);drawRotCurve()}
+function toggleObsCurve(){showObsC=!showObsC;document.getElementById('showObsCurveBtn').textContent='CURVA OBSERVADA: '+(showObsC?'ON':'OFF');document.getElementById('showObsCurveBtn').classList.toggle('on',showObsC);drawRotCurve()}
+document.addEventListener('DOMContentLoaded',()=>{
+  const c=document.getElementById('rotCurveCanvas');if(!c)return;
+  c.onmousemove=e=>{const rect=c.getBoundingClientRect();rotHoverX=(e.clientX-rect.left)*(c.width/rect.width);drawRotCurve()};
+  c.onmouseleave=()=>{rotHoverX=-1;drawRotCurve()};
+});
+
+// ══════════════════════════════════════════════════════════
+//  QUIZ
+// ══════════════════════════════════════════════════════════
+const answered={};let correct=0,total=0;
+function ans(el,q,choice){
+  if(answered[q])return;answered[q]=true;total++;
+  const card=el.closest('.qcard'),correctAns=card.dataset.ans;
+  const fb=card.querySelector('.qfb');
+  card.querySelectorAll('.qopt').forEach(o=>o.classList.add('disabled'));
+  if(choice===correctAns){el.classList.add('correct');fb.classList.add('correct','show');fb.innerHTML='✅ '+fb.innerHTML;correct++}
+  else{el.classList.add('wrong');fb.classList.add('wrong','show');fb.innerHTML='❌ '+fb.innerHTML;card.querySelectorAll('.qopt').forEach(o=>{if(o.querySelector('.oletter').textContent===correctAns)o.classList.add('correct')})}
+  setTimeout(()=>{if(window.renderMathInElement)renderMathInElement(fb,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})},50);
+  document.getElementById('scoreVal').textContent=`${correct} / ${total}`;
+}
+
+// ══════════════════════════════════════════════════════════
+//  INIT on load
+// ══════════════════════════════════════════════════════════
+window.addEventListener('load',()=>{
+  setTimeout(()=>{initSolar();initComp()},100);
+});
+window.addEventListener('resize',()=>{
+  const active=document.querySelector('.section.active');
+  if(active){
+    if(active.id==='modelos'){initSolar();initComp()}
+    if(active.id==='kepler'){drawEllipse();initAreas();drawKeplerChart()}
+    if(active.id==='newton'){updateGravChart();initOrbit();drawField()}
+    if(active.id==='universo'){initExpansion()}
+    if(active.id==='evidencias'){updateSpectrum();generateCMB();initGalaxy()}
+    if(active.id==='unidades'){initScaleCanvas();drawParallax()}
+  }
+});
+
+// ══════════════════════════════════════════════════════════
+//  SCALE VISUALIZER
+// ══════════════════════════════════════════════════════════
+const scaleObjects=[
+  {name:'Luna',dist_m:3.844e8,emoji:'🌕',color:'#c8c8b8'},
+  {name:'Sol',dist_m:1.496e11,emoji:'☀️',color:'#ffe070'},
+  {name:'Marte (máx)',dist_m:4.01e11,emoji:'♂️',color:'#e06030'},
+  {name:'Júpiter',dist_m:7.78e11,emoji:'♃',color:'#c8a87a'},
+  {name:'Saturno',dist_m:1.43e12,emoji:'♄',color:'#e8d8a0'},
+  {name:'Neptuno',dist_m:4.50e12,emoji:'♆',color:'#6080f8'},
+  {name:'Próx. Centauri',dist_m:4.01e16,emoji:'⭐',color:'#ffaaaa'},
+  {name:'Centro Vía Láctea',dist_m:2.57e20,emoji:'🌌',color:'#ce93d8'},
+  {name:'Andrómeda',dist_m:2.37e22,emoji:'🌀',color:'#9ecfff'},
+  {name:'Límite observable',dist_m:1.3e26,emoji:'🌠',color:'#ffffff'},
+];
+let scaleZoom=0; // 0=solar system, 1=stellar, 2=galactic, 3=cosmic
+const scaleZooms=[
+  {label:'Sistema Solar',minD:3e8,maxD:5e12},
+  {label:'Vecindad estelar',minD:3e8,maxD:5e16},
+  {label:'Vía Láctea',minD:3e8,maxD:1e21},
+  {label:'Universo observable',minD:3e8,maxD:2e26},
+];
+let scaleSelected=-1;
+function initScaleCanvas(){
+  const c=document.getElementById('scaleCanvas');if(!c)return;
+  c.width=c.offsetWidth*devicePixelRatio||800;c.height=360*(c.width/800)||360;c.style.height='360px';
+  c.onclick=e=>{
+    const rect=c.getBoundingClientRect();
+    const mx=(e.clientX-rect.left)*(c.width/rect.width);
+    const my=(e.clientY-rect.top)*(c.height/rect.height);
+    const W=c.width,H=c.height;
+    const {minD,maxD}=scaleZooms[scaleZoom];
+    scaleSelected=-1;
+    scaleObjects.forEach((obj,i)=>{
+      if(obj.dist_m<minD||obj.dist_m>maxD)return;
+      const t=Math.log10(obj.dist_m/minD)/Math.log10(maxD/minD);
+      const x=60*(W/800)+t*(W-100*(W/800));
+      const y=H/2;
+      if(Math.hypot(mx-x,my-y)<18)scaleSelected=i;
+    });
+    drawScaleCanvas();
+  };
+  drawScaleCanvas();
+  // start parallax animation
+  if(parAF)cancelAnimationFrame(parAF);
+  parPlaying=true;
+  const ppBtn=document.getElementById('parallaxPlayBtn');
+  if(ppBtn){ppBtn.textContent='⏸ PAUSA';ppBtn.classList.add('on');}
+  animParallax();
+}
+function drawScaleCanvas(){
+  const c=document.getElementById('scaleCanvas');if(!c)return;
+  const ctx=c.getContext('2d'),W=c.width,H=c.height;
+  const {label,minD,maxD}=scaleZooms[scaleZoom];
+  document.getElementById('scaleRangeLabel').textContent=label;
+  ctx.clearRect(0,0,W,H);
+  ctx.fillStyle='rgba(5,8,20,1)';ctx.fillRect(0,0,W,H);
+
+  // axis line
+  const axY=H*0.52,axL=55*(W/800),axR=W-30*(W/800);
+  ctx.beginPath();ctx.moveTo(axL,axY);ctx.lineTo(axR,axY);
+  ctx.strokeStyle='rgba(255,255,255,0.15)';ctx.lineWidth=2;ctx.stroke();
+  // arrow
+  ctx.beginPath();ctx.moveTo(axR,axY);ctx.lineTo(axR-8,axY-5);ctx.lineTo(axR-8,axY+5);ctx.closePath();
+  ctx.fillStyle='rgba(255,255,255,0.15)';ctx.fill();
+
+  // log tick marks
+  const logMin=Math.log10(minD),logMax=Math.log10(maxD);
+  for(let lg=Math.ceil(logMin);lg<=Math.floor(logMax);lg++){
+    const t=(lg-logMin)/(logMax-logMin);
+    const x=axL+t*(axR-axL);
+    ctx.beginPath();ctx.moveTo(x,axY-5);ctx.lineTo(x,axY+5);ctx.strokeStyle='rgba(255,255,255,0.2)';ctx.lineWidth=1;ctx.stroke();
+    ctx.font=`${9*(W/800)}px IBM Plex Mono,monospace`;ctx.fillStyle='rgba(180,190,210,.4)';ctx.textAlign='center';
+    ctx.fillText(`10^${lg}m`,x,axY+17*(H/360));
+  }
+
+  // objects
+  scaleObjects.forEach((obj,i)=>{
+    if(obj.dist_m<minD||obj.dist_m>maxD)return;
+    const t=Math.log10(obj.dist_m/minD)/Math.log10(maxD/minD);
+    const x=axL+t*(axR-axL);
+    const isSelected=scaleSelected===i;
+    // stem
+    const stemH=isSelected?55:35;
+    ctx.beginPath();ctx.moveTo(x,axY);ctx.lineTo(x,axY-stemH*(H/360));
+    ctx.strokeStyle=isSelected?obj.color+'cc':'rgba(255,255,255,0.15)';ctx.lineWidth=isSelected?2:1;ctx.stroke();
+    // dot on axis
+    ctx.beginPath();ctx.arc(x,axY,isSelected?6:4,0,Math.PI*2);
+    ctx.fillStyle=obj.color;ctx.fill();
+    // emoji
+    ctx.font=`${isSelected?20:14}px serif`;ctx.textAlign='center';
+    ctx.fillText(obj.emoji,x,axY-(stemH+14)*(H/360));
+    // name
+    ctx.font=`${(isSelected?11:9)*(W/800)}px IBM Plex Mono,monospace`;
+    ctx.fillStyle=isSelected?obj.color:'rgba(180,190,210,0.6)';
+    ctx.fillText(obj.name,x,axY-(stemH+28)*(H/360));
+  });
+
+  // detail panel for selected
+  if(scaleSelected>=0){
+    const obj=scaleObjects[scaleSelected];
+    const ua=obj.dist_m/1.496e11;
+    const al=obj.dist_m/9.461e15;
+    const pc=obj.dist_m/3.086e16;
+    const px=W*0.5,py=H-68*(H/360);
+    ctx.fillStyle='rgba(14,22,53,0.92)';ctx.beginPath();ctx.roundRect(px-180*(W/800),py,360*(W/800),58*(H/360),6);ctx.fill();
+    ctx.strokeStyle='rgba(79,195,247,0.25)';ctx.lineWidth=1;ctx.stroke();
+    ctx.font=`bold ${11*(W/800)}px IBM Plex Mono,monospace`;ctx.fillStyle=obj.color;ctx.textAlign='center';
+    ctx.fillText(obj.emoji+' '+obj.name,px,py+16*(H/360));
+    ctx.font=`${10*(W/800)}px IBM Plex Mono,monospace`;ctx.fillStyle='rgba(180,200,230,0.8)';
+    const parts=[];
+    if(ua<1e4)parts.push(`${ua<0.01?ua.toExponential(2):ua.toFixed(2)} UA`);
+    if(al>=0.001&&al<1e8)parts.push(`${al<0.01?al.toExponential(2):al.toFixed(2)} al`);
+    if(pc>=0.001)parts.push(`${pc<0.01?pc.toExponential(2):(pc>1000?(pc/1000).toFixed(1)+' kpc':pc.toFixed(2)+' pc')}`);
+    ctx.fillText(parts.join('  ·  '),px,py+34*(H/360));
+    ctx.fillStyle='rgba(120,140,180,0.5)';
+    ctx.fillText(`= ${obj.dist_m.toExponential(3)} m`,px,py+48*(H/360));
+  }
+  ctx.textAlign='left';
+}
+function zoomScaleIn(){scaleZoom=Math.max(0,scaleZoom-1);scaleSelected=-1;drawScaleCanvas()}
+function zoomScaleOut(){scaleZoom=Math.min(scaleZooms.length-1,scaleZoom+1);scaleSelected=-1;drawScaleCanvas()}
+function resetScaleView(){scaleZoom=0;scaleSelected=-1;drawScaleCanvas()}
+
+// ══════════════════════════════════════════════════════════
+//  PARALLAX ANIMATION
+// ══════════════════════════════════════════════════════════
+let parAF,parPlaying=true,parAngle=0;
+function drawParallax(){
+  const c=document.getElementById('parallaxCanvas');if(!c)return;
+  c.width=c.offsetWidth*devicePixelRatio||800;c.height=300*(c.width/800)||300;c.style.height='300px';
+  const ctx=c.getContext('2d'),W=c.width,H=c.height;
+  const dist=parseFloat(document.getElementById('parallaxDist').value);
+  const pArcsec=(1/dist).toFixed(3);
+  document.getElementById('parallaxDistVal').textContent=`${dist} pc · p = ${pArcsec}″`;
+
+  ctx.clearRect(0,0,W,H);
+  ctx.fillStyle='rgba(5,8,20,1)';ctx.fillRect(0,0,W,H);
+
+  // background stars (fixed reference)
+  const bgSeed=[0.12,0.25,0.41,0.55,0.68,0.78,0.88,0.95];
+  bgSeed.forEach((t,i)=>{
+    const x=t*W,y=0.1*H+(i%3)*0.06*H;
+    ctx.beginPath();ctx.arc(x,y,1.5,0,Math.PI*2);ctx.fillStyle='rgba(180,190,220,0.4)';ctx.fill();
+  });
+  ctx.font=`${10*(W/800)}px IBM Plex Mono,monospace`;ctx.fillStyle='rgba(180,190,220,.35)';ctx.textAlign='center';
+  ctx.fillText('ESTRELLAS DE FONDO (muy lejanas, "fijas")',W/2,0.28*H);
+
+  // Sun at center bottom
+  const sunX=W/2,sunY=H*0.75;
+  const sg=ctx.createRadialGradient(sunX,sunY,0,sunX,sunY,22*(W/800));
+  sg.addColorStop(0,'rgba(255,230,100,1)');sg.addColorStop(1,'rgba(255,100,0,0)');
+  ctx.beginPath();ctx.arc(sunX,sunY,22*(W/800),0,Math.PI*2);ctx.fillStyle=sg;ctx.fill();
+  ctx.beginPath();ctx.arc(sunX,sunY,9*(W/800),0,Math.PI*2);ctx.fillStyle='#ffe070';ctx.fill();
+  ctx.font=`${10*(W/800)}px IBM Plex Mono,monospace`;ctx.fillStyle='rgba(255,220,80,.7)';ctx.textAlign='center';
+  ctx.fillText('Sol',sunX,sunY+22*(H/300));
+
+  // Earth orbit
+  const orbitR=70*(W/800);
+  ctx.beginPath();ctx.arc(sunX,sunY,orbitR,0,Math.PI*2);ctx.strokeStyle='rgba(79,195,247,0.15)';ctx.lineWidth=1;ctx.setLineDash([4,8]);ctx.stroke();ctx.setLineDash([]);
+
+  // Earth position
+  const eX=sunX+Math.cos(parAngle)*orbitR,eY=sunY+Math.sin(parAngle)*orbitR;
+  ctx.beginPath();ctx.arc(eX,eY,7*(W/800),0,Math.PI*2);ctx.fillStyle='#4fc3f7';ctx.fill();
+  ctx.font=`${10*(W/800)}px IBM Plex Mono,monospace`;ctx.fillStyle='rgba(79,195,247,.7)';ctx.textAlign='center';
+  ctx.fillText('Tierra',eX,eY+16*(H/300));
+
+  // Target star position — parallax shifts with Earth position
+  const scaleF=150/dist; // larger shift for closer stars
+  const starX=sunX+Math.cos(parAngle)*orbitR*scaleF*0.35;
+  const starY=H*0.42;
+  // line from Earth to star
+  ctx.beginPath();ctx.moveTo(eX,eY);ctx.lineTo(starX,starY);
+  ctx.strokeStyle='rgba(245,200,66,0.35)';ctx.lineWidth=1;ctx.setLineDash([4,6]);ctx.stroke();ctx.setLineDash([]);
+  // star glow
+  const stg=ctx.createRadialGradient(starX,starY,0,starX,starY,12*(W/800));
+  stg.addColorStop(0,'rgba(255,200,100,1)');stg.addColorStop(1,'rgba(255,160,60,0)');
+  ctx.beginPath();ctx.arc(starX,starY,12*(W/800),0,Math.PI*2);ctx.fillStyle=stg;ctx.fill();
+  ctx.beginPath();ctx.arc(starX,starY,5*(W/800),0,Math.PI*2);ctx.fillStyle='#fff8e0';ctx.fill();
+  ctx.font=`${10*(W/800)}px IBM Plex Mono,monospace`;ctx.fillStyle='rgba(255,220,120,.85)';ctx.textAlign='center';
+  ctx.fillText('Estrella cercana',starX,starY-18*(H/300));
+  ctx.fillStyle='rgba(245,200,66,.7)';
+  ctx.fillText(`d = ${dist} pc · p = ${pArcsec}″`,starX,starY-32*(H/300));
+
+  // parallax angle arc indicator
+  const midX=(eX+sunX)/2;
+  ctx.beginPath();ctx.arc(sunX,sunY,orbitR*0.35,Math.atan2(starY-sunY,starX-sunX),Math.atan2(eY-sunY,eX-sunX));
+  ctx.strokeStyle='rgba(206,147,216,0.5)';ctx.lineWidth=1.5;ctx.stroke();
+  ctx.font=`${10*(W/800)}px IBM Plex Mono,monospace`;ctx.fillStyle='rgba(206,147,216,.7)';ctx.textAlign='left';
+  ctx.fillText(`p = ${pArcsec}″`,sunX+orbitR*0.38,sunY-8*(H/300));
+
+  // info box
+  ctx.fillStyle='rgba(14,22,53,0.88)';ctx.beginPath();ctx.roundRect(8*(W/800),H-56*(H/300),220*(W/800),48*(H/300),5);ctx.fill();
+  ctx.strokeStyle='rgba(79,195,247,0.2)';ctx.lineWidth=1;ctx.stroke();
+  ctx.font=`${11*(W/800)}px IBM Plex Mono,monospace`;ctx.fillStyle='rgba(200,210,230,.8)';ctx.textAlign='left';
+  ctx.fillText(`d = ${dist} pc = ${(dist*3.26).toFixed(1)} al`,16*(W/800),H-36*(H/300));
+  ctx.fillText(`d = 1/p = 1/${pArcsec}″`,16*(W/800),H-20*(H/300));
+}
+function animParallax(){
+  parAngle+=0.016;
+  if(parAngle>Math.PI*2)parAngle-=Math.PI*2;
+  drawParallax();
+  if(parPlaying)parAF=requestAnimationFrame(animParallax);
+}
+function toggleParallax(){
+  parPlaying=!parPlaying;
+  document.getElementById('parallaxPlayBtn').textContent=parPlaying?'⏸ PAUSA':'▶ PLAY';
+  document.getElementById('parallaxPlayBtn').classList.toggle('on',parPlaying);
+  if(parPlaying)animParallax();
+}
+
+
+</script>
+</body>
+</html>
